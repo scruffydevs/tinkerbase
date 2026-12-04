@@ -6,6 +6,7 @@ import { KitBuilder } from "@/components/KitBuilder";
 import { MentorPreview } from "@/components/MentorPreview";
 import { Model } from "@/components/Model";
 import { Nav } from "@/components/Nav";
+import { Pricing } from "@/components/Pricing";
 import { ScrollStory } from "@/components/ScrollStory";
 import { Waitlist } from "@/components/Waitlist";
 
@@ -18,6 +19,7 @@ export default function Home() {
         <ScrollStory />
         <Categories />
         <Model />
+        <Pricing />
         <KitBuilder />
         <MentorPreview />
         <Faq />

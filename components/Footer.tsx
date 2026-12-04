@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Wordmark } from "./Nav";
 
 export function Footer() {
@@ -7,9 +8,20 @@ export function Footer() {
         <div>
           <Wordmark light />
           <p className="mt-2 text-sm text-white/70">Monthly STEM kits. Pay only for what&apos;s new.</p>
+          <nav aria-label="Footer" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+            <Link href="/" className="hover:text-sun">
+              For families
+            </Link>
+            <Link href="/institutions" className="hover:text-sun">
+              For schools &amp; institutions
+            </Link>
+            <Link href="/institutions#contact" className="hover:text-sun">
+              Contact us
+            </Link>
+          </nav>
         </div>
         <p className="max-w-sm text-xs leading-relaxed text-white/55">
-          TinkerBase is in development. Projects, parts and boxes shown are examples and may change.
+          TinkerBase is in development. Projects, parts, boxes and prices shown are examples and may change.
         </p>
       </div>
     </footer>
