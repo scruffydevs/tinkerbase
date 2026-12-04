@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Claude Code local config
 /.claude/
+
+# Waitlist sign-ups (personal data)
+/data/

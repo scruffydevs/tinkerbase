@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TinkerBase
 
-## Getting Started
+**Your child's first engineering lab.** TinkerBase is a monthly STEM kit subscription for kids about 10 to 14, starting in India. A flat plan plus inventory-aware pricing means families only get, and pay for, the parts a child doesn't already own, and an AI mentor guides every build.
 
-First, run the development server:
+This repo is the public landing page and waitlist.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Waitlist
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Sign-ups go to `POST /api/waitlist`. Each one is appended to `data/waitlist.jsonl` (git-ignored, personal data). Many hosts wipe the disk on every deploy, so for real use set a webhook that stores the rows somewhere durable:
 
-## Learn More
+| Variable | What it does |
+| --- | --- |
+| `WAITLIST_WEBHOOK_URL` | Optional. Each sign-up is also POSTed here as JSON (`email`, `name`, `childAge`, `city`, `at`), for example a Google Apps Script or Formspree endpoint. |
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16, React 19, Tailwind CSS 4, TypeScript.

@@ -1,30 +1,34 @@
 import type { Metadata } from "next";
-import { Fredoka, Geist } from "next/font/google";
-import { SiteHeader } from "@/components/SiteHeader";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
+
+const description =
+  "Monthly STEM kits for kids, with a flat plan and inventory-aware pricing: you only get, and pay for, the parts your child doesn't already own. An AI mentor guides every build. Join the waitlist.";
 
 export const metadata: Metadata = {
-  title: "TinkerBase | Your First Engineering Lab",
-  description: "Concept prototype: a growing engineering lab for kids, with project pricing based on the parts they already own.",
+  title: "TinkerBase | Your child's first engineering lab",
+  description,
+  openGraph: {
+    title: "TinkerBase | Your child's first engineering lab",
+    description,
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${fredoka.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-background font-sans text-ink">
-        <SiteHeader />
-        {children}
-      </body>
+    <html lang="en" className={`${bricolage.variable} ${dmSans.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

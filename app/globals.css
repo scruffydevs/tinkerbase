@@ -1,44 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #fff8ee;
-  --foreground: #1b2430;
-  --card: #ffffff;
-  --line: #eadfce;
-  --muted: #5d6877;
-  --ink: #1b2430;
-  --brand: #f2542d;
-  --brand-dark: #c93d1b;
-  --brand-tint: #ffe3da;
-  --teal: #0e7c86;
-  --teal-dark: #0a5860;
-  --teal-tint: #d3eef0;
-  --sun: #ffc93c;
-  --sun-dark: #7a5700;
-  --sun-tint: #fff0c4;
+/* TinkerBase brand: warm workshop paper, deep navy ink, and four bright "wire" colours. */
+@theme {
+  --color-paper: #fbf6ea;
+  --color-paper-deep: #f3ead6;
+  --color-ink: #11193a;
+  --color-ink-soft: #4b5373;
+  --color-signal: #ff5a1f;
+  --color-signal-tint: #ffe4d8;
+  --color-volt: #2c55ff;
+  --color-volt-tint: #dfe6ff;
+  --color-mint: #12b886;
+  --color-mint-tint: #d6f5ea;
+  --color-sun: #ffc83d;
+  --color-sun-tint: #fff1c7;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-line: var(--line);
-  --color-muted: var(--muted);
-  --color-ink: var(--ink);
-  --color-brand: var(--brand);
-  --color-brand-dark: var(--brand-dark);
-  --color-brand-tint: var(--brand-tint);
-  --color-teal: var(--teal);
-  --color-teal-dark: var(--teal-dark);
-  --color-teal-tint: var(--teal-tint);
-  --color-sun: var(--sun);
-  --color-sun-dark: var(--sun-dark);
-  --color-sun-tint: var(--sun-tint);
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-fredoka);
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Faint engineering-paper grid, used behind the hero. */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgb(17 25 58 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(17 25 58 / 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Chunky buttons with a hard offset shadow, like a sticker you can press. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 999px;
+  padding: 0.8rem 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1;
+  box-shadow: 4px 4px 0 var(--color-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-signal {
+  background: var(--color-signal);
+  color: #fff;
+}
+.btn-sun {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+/* Cards: thick outline plus offset shadow, matching the buttons. */
+.card {
+  border: 2.5px solid var(--color-ink);
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-volt);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--r, 0deg));
+  }
+}
+.float {
+  animation: float 5s ease-in-out infinite;
 }
