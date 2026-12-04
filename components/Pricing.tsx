@@ -4,14 +4,6 @@ import { Reveal } from "./Reveal";
 
 const PLAN = ["AI mentor for every build", "Guided projects across all of STEM", "Lab that tracks every part you own", "Progress updates for parents"];
 
-const MONTHS = [
-  { m: "Month 1", total: "₹9xx", h: 100 },
-  { m: "Month 2", total: "₹8xx", h: 86 },
-  { m: "Month 3", total: "₹7xx", h: 76 },
-  { m: "Month 4", total: "₹6xx", h: 66 },
-  { m: "Month 5", total: "₹6xx", h: 62 },
-  { m: "Month 6", total: "₹5xx", h: 56 },
-];
 
 export function Pricing() {
   return (
@@ -62,19 +54,6 @@ export function Pricing() {
           </Reveal>
         </div>
 
-        <Reveal className="card mt-8 p-6 sm:p-8">
-          <h3 className="text-2xl font-extrabold">What a family might pay each month</h3>
-          <p className="mt-1 text-muted">Plan plus parts, for an example learning path.</p>
-          <div className="mt-8 grid h-48 grid-cols-6 items-end gap-2 sm:gap-5">
-            {MONTHS.map((d) => (
-              <div key={d.m} className="flex h-full flex-col items-center justify-end gap-2">
-                <span className="font-display text-sm font-extrabold sm:text-lg">{d.total}</span>
-                <div className="w-full max-w-16 rounded-xl border-[2.5px] border-ink bg-sun" style={{ height: `${d.h}%` }} />
-                <span className="text-center font-display text-xs font-bold sm:text-sm">{d.m}</span>
-              </div>
-            ))}
-          </div>
-        </Reveal>
 
         <div className="mt-8 flex flex-col items-center gap-3 text-center">
           <a href="#waitlist" className="btn btn-primary text-lg">

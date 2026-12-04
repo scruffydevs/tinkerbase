@@ -211,30 +211,60 @@ function Alarm() {
 }
 
 function Obstacle() {
+  const wheel = (cx: number) => (
+    <g key={cx}>
+      <circle {...d} cx={cx} cy="168" r="17" fill={INK} />
+      <g className="mv wheel" style={{ transformOrigin: `${cx}px 168px`, transformBox: "view-box" }}>
+        <circle {...d} cx={cx} cy="168" r="8" fill={GREY} />
+        <path {...d} d={`M${cx - 8} 168h16M${cx} 160v16`} fill="none" stroke={INK} strokeWidth="2" />
+      </g>
+    </g>
+  );
   return (
     <>
       <Ground />
-      <rect {...d} x="270" y="58" width="28" height="128" fill={PINK} />
-      <path {...d} d="M270 90 h28 M270 122 h28 M270 154 h28 M284 58 v32 M284 122 v32" fill="none" />
+      {/* the wall, with the distance the robot keeps from it */}
+      <rect {...d} x="262" y="66" width="36" height="120" rx="3" fill={PINK} />
+      <path {...d} d="M262 106h36M262 146h36M280 66v40M271 106v40M289 106v40M280 146v40" fill="none" strokeWidth="2.4" />
+      <path {...d} d="M178 128h76M178 122v12M254 122v12" fill="none" strokeWidth="2" strokeDasharray="4 4" />
+
       <g className="mv drive">
-        <rect {...d} x="40" y="124" width="84" height="42" rx="9" fill={SHIP} />
-        <rect {...d} x="68" y="110" width="24" height="14" rx="3" fill={SUN} />
-        <rect {...d} x="122" y="128" width="14" height="30" rx="3" fill={VOLT} />
-        <circle {...d} cx="129" cy="136" r="3" fill="#fff" />
-        <circle {...d} cx="129" cy="150" r="3" fill="#fff" />
-        {[62, 104].map((cx) => (
-          <g key={cx}>
-            <circle {...d} cx={cx} cy="170" r="15" fill={INK} />
-            <g className="mv spin" style={{ transformOrigin: `${cx}px 170px`, transformBox: "view-box" }}>
-              <line {...d} x1={cx - 9} y1="170" x2={cx + 9} y2="170" stroke={GREY} />
-              <line {...d} x1={cx} y1="161" x2={cx} y2="179" stroke={GREY} />
-            </g>
-          </g>
+        {/* scan waves, only while it is checking the way ahead */}
+        <g className="mv scan">
+          {[0, 1, 2].map((i) => (
+            <path key={i} {...d} className="d mv wave" d={`M${176 + i * 12} 112q9 12 0 24`} fill="none" stroke={SUN} strokeWidth="3" style={{ animationDelay: `${i * 0.18}s` }} />
+          ))}
+        </g>
+        {/* chassis and body */}
+        <rect {...d} x="34" y="118" width="108" height="42" rx="13" fill={SHIP} />
+        <rect {...d} x="34" y="148" width="108" height="12" rx="5" fill={INK} />
+        {/* Arduino Nano and battery pack on the deck */}
+        <rect {...d} x="52" y="106" width="34" height="14" rx="2" fill={VOLT} />
+        <rect {...d} x="60" y="109" width="12" height="8" rx="1" fill={INK} />
+        {[92, 98, 104].map((x) => (
+          <circle key={x} {...d} cx={x} cy="113" r="2" fill={SUN} />
         ))}
+        <rect {...d} x="92" y="108" width="34" height="12" rx="2" fill={INK} />
+        {/* servo mast and ultrasonic sensor at the front */}
+        <rect {...d} x="132" y="108" width="14" height="14" rx="2" fill={SUN} />
+        <rect {...d} x="128" y="86" width="34" height="22" rx="5" fill={VOLT} />
+        <circle {...d} cx="139" cy="97" r="6.5" fill="#fff" />
+        <circle {...d} cx="139" cy="97" r="2.4" fill={INK} />
+        <circle {...d} cx="152" cy="97" r="6.5" fill="#fff" />
+        <circle {...d} cx="152" cy="97" r="2.4" fill={INK} />
+        {/* the "wall ahead" warning */}
+        <g className="mv alert">
+          <circle {...d} cx="146" cy="66" r="11" fill={SUN} />
+          <text x="146" y="71" textAnchor="middle" fontSize="15" fontWeight="800" fill={INK} stroke="none" className="alert-mark">!</text>
+        </g>
+        {wheel(62)}
+        {wheel(116)}
       </g>
-      <Label x={142} y={122}>Distance sensor</Label>
-      <Label x={20} y={100}>Motor driver + 2 motors</Label>
-      <Label x={262} y={48} anchor="end">Turns before the wall</Label>
+
+      <Label x={20} y={74}>Distance sensor on servo</Label>
+      <Label x={20} y={196}>Motor driver + 2 motors</Label>
+      <Label x={254} y={56} anchor="end">Stops, turns, drives on</Label>
+      <Label x={216} y={118} anchor="middle">20 cm</Label>
     </>
   );
 }

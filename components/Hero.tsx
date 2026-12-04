@@ -63,8 +63,8 @@ export function Hero() {
               <a href="#waitlist" className="btn btn-primary text-lg">
                 Join the waitlist
               </a>
-              <a href="#builder" className="btn btn-white text-lg">
-                Build a box &rarr;
+              <a href="#how" className="btn btn-white text-lg">
+                See how it works &rarr;
               </a>
             </div>
             <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">

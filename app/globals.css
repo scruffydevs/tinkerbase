@@ -152,18 +152,14 @@ body {
 
 }
 
-/* Engineering paper grid */
+/* Circuit-doodle pattern: little plus signs, traces, dots and crosses, like a notebook of ideas */
 .grid-paper {
-  background-image:
-    linear-gradient(to right, rgb(17 25 58 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(17 25 58 / 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' opacity='0.16' stroke='%2311193a' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M14 12v8M10 16h8'/%3E%3Cpath d='M44 14h14' /%3E%3Ccircle cx='60' cy='14' r='2.6' fill='%2311193a' stroke='none'/%3E%3Ccircle cx='22' cy='52' r='3.2'/%3E%3Cpath d='M48 50l8 8M56 50l-8 8'/%3E%3C/svg%3E");
+  background-size: 72px 72px;
 }
 .grid-night {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' opacity='0.12' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M14 12v8M10 16h8'/%3E%3Cpath d='M44 14h14' /%3E%3Ccircle cx='60' cy='14' r='2.6' fill='%23ffffff' stroke='none'/%3E%3Ccircle cx='22' cy='52' r='3.2'/%3E%3Cpath d='M48 50l8 8M56 50l-8 8'/%3E%3C/svg%3E");
+  background-size: 72px 72px;
 }
 .dots {
   background-image: radial-gradient(rgb(17 25 58 / 0.18) 1.5px, transparent 1.5px);
@@ -588,22 +584,79 @@ body {
   0% {
     transform: translateX(0) scaleX(1);
   }
-  42%,
-  52% {
-    transform: translateX(116px) scaleX(1);
+  36% {
+    transform: translateX(84px) scaleX(1);
+  }
+  54% {
+    transform: translateX(84px) scaleX(1);
   }
   58% {
-    transform: translateX(116px) scaleX(-1);
+    transform: translateX(84px) scaleX(0.04);
   }
-  94% {
+  62% {
+    transform: translateX(84px) scaleX(-1);
+  }
+  90% {
     transform: translateX(0) scaleX(-1);
   }
+  93% {
+    transform: translateX(0) scaleX(0.04);
+  }
+  96%,
   100% {
     transform: translateX(0) scaleX(1);
   }
 }
+/* turn around the middle of the robot itself (x = 98), not the middle of everything drawn with it */
 .art-live .drive {
-  animation: drive 6s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 98px 140px;
+  animation: drive 8s ease-in-out infinite;
+}
+/* wheels turn only while the robot is moving */
+@keyframes wheel {
+  0% {
+    transform: rotate(0deg);
+  }
+  36%,
+  62% {
+    transform: rotate(520deg);
+  }
+  90%,
+  100% {
+    transform: rotate(1040deg);
+  }
+}
+.art-live .wheel {
+  animation: wheel 8s ease-in-out infinite;
+}
+/* sensor waves and the warning only show while it is checking the way ahead */
+@keyframes lookahead {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  36%,
+  52% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+.art-live .scan {
+  animation: lookahead 8s linear infinite;
+}
+.art-live .alert {
+  animation: lookahead 8s linear infinite;
+}
+.art-blueprint .alert,
+.art-blueprint .scan {
+  display: none;
+}
+.art .alert-mark {
+  font-family: var(--font-display);
 }
 
 /* ---------- Project art: blueprint mode ---------- */

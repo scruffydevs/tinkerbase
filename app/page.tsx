@@ -2,7 +2,6 @@ import { Categories } from "@/components/Categories";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { KitBuilder } from "@/components/KitBuilder";
 import { MemoryDemo } from "@/components/MemoryDemo";
 import { MentorPreview } from "@/components/MentorPreview";
 import { Model } from "@/components/Model";
@@ -21,7 +20,6 @@ export default function Home() {
         <Categories />
         <Model />
         <Pricing />
-        <KitBuilder />
         <MentorPreview />
         <MemoryDemo />
         <Faq />

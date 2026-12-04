@@ -1,68 +1,40 @@
-"use client";
+import { Reveal } from "./Reveal";
 
-import { Reveal, useInView } from "./Reveal";
+// Paste the video ID from a YouTube link here (the part after "v=" in youtube.com/watch?v=XXXXXXXXXXX, or after
+// youtu.be/). While it is empty, the page shows a placeholder where the video will go.
+const YOUTUBE_ID = "";
 
-// Parts each month's projects need, split into what ships and what the lab already has. Example path, no prices.
-const MONTHS = [
-  { m: "Month 1", ships: 6, reused: 0 },
-  { m: "Month 2", ships: 3, reused: 3 },
-  { m: "Month 3", ships: 3, reused: 4 },
-  { m: "Month 4", ships: 2, reused: 5 },
-  { m: "Month 5", ships: 2, reused: 5 },
-  { m: "Month 6", ships: 1, reused: 7 },
-];
-const MAX = 8;
-
-function Chart() {
-  const { ref, inView } = useInView<HTMLDivElement>(0.35);
+function Video() {
   return (
-    <div ref={ref} className="card p-6 sm:p-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h3 className="text-2xl font-extrabold">Watch the box shrink</h3>
-          <p className="mt-1 text-muted">Each bar is everything that month&apos;s projects need. Only the orange part ships.</p>
-        </div>
-        <div className="flex gap-2 text-sm font-semibold">
-          <span className="flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1">
-            <span className="h-3 w-3 rounded-full border-2 border-ink bg-ship" /> Ships
-          </span>
-          <span className="flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1">
-            <span className="h-3 w-3 rounded-full border-2 border-ink bg-own" /> Already yours
-          </span>
-        </div>
-      </div>
-
-      <div
-        className="mt-8 grid h-64 grid-cols-6 items-end gap-2 sm:gap-6"
-        role="img"
-        aria-label="Over six months the parts that ship fall from six to one, while parts reused from the lab rise from zero to seven."
-      >
-        {MONTHS.map((d, i) => (
-          <div key={d.m} className="flex h-full flex-col items-center justify-end gap-2">
-            <div
-              className="flex w-full max-w-16 flex-col justify-end overflow-hidden rounded-xl border-[2.5px] border-ink bg-paper transition-[height] duration-700"
-              style={{ height: inView ? `${((d.ships + d.reused) / MAX) * 100}%` : "6%", transitionDelay: `${i * 90}ms` }}
-            >
-              <div className="w-full bg-own" style={{ height: `${(d.reused / (d.ships + d.reused)) * 100}%` }} />
-              <div className="relative w-full border-t-[2.5px] border-ink bg-ship" style={{ height: `${(d.ships / (d.ships + d.reused)) * 100}%` }}>
-                <span className="absolute inset-x-0 top-1 text-center font-display text-sm font-extrabold text-white">{d.ships}</span>
-              </div>
-            </div>
-            <span className="text-center font-display text-xs font-bold sm:text-sm">{d.m}</span>
+    <div className="card overflow-hidden bg-ink p-2 sm:p-3">
+      <div className="relative aspect-video overflow-hidden rounded-xl border-2 border-white/20 bg-night">
+        {YOUTUBE_ID ? (
+          <iframe
+            className="absolute inset-0 h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0`}
+            title="TinkerBase: how it works"
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <div className="grid-night absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center text-white">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full border-[3px] border-white bg-ship shadow-[4px_4px_0_var(--color-sun)]">
+              <svg viewBox="0 0 24 24" aria-hidden className="ml-1 h-9 w-9 fill-white">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <p className="font-display text-2xl font-extrabold sm:text-3xl">Your YouTube video goes here</p>
+            <p className="max-w-md text-sm text-white/70">
+              A short film showing how the box, the lab and the mentor work. Add the link to switch this placeholder on.
+            </p>
           </div>
-        ))}
+        )}
       </div>
-      <p className="mt-5 text-sm text-muted">Example learning path. Final projects and boxes may differ.</p>
     </div>
   );
 }
-
-const BENEFITS = [
-  { t: "Fair on your wallet", d: "No repeat purchases and no piles of unused parts.", bg: "bg-sun-tint", icon: "₹" },
-  { t: "Safe by design", d: "Low-voltage projects on USB and AA batteries. No mains power, no soldering.", bg: "bg-own-tint", icon: "✓" },
-  { t: "No expertise needed", d: "The mentor answers the questions, so you don't need to know science or electronics.", bg: "bg-volt-tint", icon: "?" },
-  { t: "Real skills", d: "Kids experiment, build and invent with real parts, not just screens.", bg: "bg-ship-tint", icon: "⚡" },
-];
 
 export function Model() {
   return (
@@ -111,21 +83,15 @@ export function Model() {
           </Reveal>
         </div>
 
-        <div className="mt-10">
-          <Chart />
-        </div>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {BENEFITS.map((b, i) => (
-            <Reveal key={b.t} delay={i * 80} className={`card p-5 ${b.bg}`}>
-              <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full border-[2.5px] border-ink bg-white font-display text-lg font-extrabold">
-                {b.icon}
-              </span>
-              <h3 className="mt-3 text-lg font-extrabold">{b.t}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{b.d}</p>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal className="mt-12">
+          <div className="mx-auto mb-5 max-w-2xl text-center">
+            <h3 className="text-3xl font-extrabold sm:text-4xl">See it in action</h3>
+            <p className="mt-2 text-muted">A short film on how the model works.</p>
+          </div>
+          <div className="mx-auto max-w-4xl">
+            <Video />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

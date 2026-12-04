@@ -4,7 +4,7 @@ const HOME_LINKS = [
   { href: "#how", label: "How it works" },
   { href: "#kits", label: "Kits" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#builder", label: "Build a box" },
+  { href: "#mentor", label: "AI mentor" },
   { href: "#faq", label: "FAQ" },
 ];
 
