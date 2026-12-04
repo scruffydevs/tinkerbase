@@ -38,6 +38,12 @@ const INTEREST_TO_PROJECT: [RegExp, string][] = [
   [/track|follow|maze|line|draw|art/i, "line"],
 ];
 
+/** The example project an interest points at (used by the demo mentor and the admin web). */
+export function projectFor(text: string): Project | null {
+  for (const [re, id] of INTEREST_TO_PROJECT) if (re.test(text)) return PROJECTS.find((p) => p.id === id) ?? null;
+  return null;
+}
+
 function pickProject(memories: ContextMemory[], exclude: Set<string>): { project: Project; because: ContextMemory } | null {
   let best: { project: Project; because: ContextMemory; score: number } | null = null;
   for (const m of memories) {

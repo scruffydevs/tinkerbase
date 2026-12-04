@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:memory": "node --test lib/memory/memory.test.ts"
+    "test:memory": "node --test lib/memory/memory.test.ts lib/admin/admin.test.ts"
   },
   "dependencies": {
     "@tailwindcss/turbopack": "^4",

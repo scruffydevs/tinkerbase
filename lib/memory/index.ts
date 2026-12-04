@@ -10,5 +10,5 @@ export { buildContext, adaptiveScore, ESSENTIAL } from "./context.ts";
 export type { Context, ContextMemory } from "./context.ts";
 export { deriveProfile, profileStatements } from "./profile.ts";
 export type { ChildProfile } from "./profile.ts";
-export { buildPrompt, demoReply } from "./agent.ts";
+export { buildPrompt, demoReply, projectFor } from "./agent.ts";
 export type { Reply } from "./agent.ts";
