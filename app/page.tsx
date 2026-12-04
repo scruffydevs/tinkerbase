@@ -14,8 +14,8 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Model />
         <ScrollStory />
+        <Model />
         <KitBuilder />
         <MentorPreview />
         <Faq />

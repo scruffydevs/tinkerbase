@@ -48,11 +48,13 @@ export function KitBuilder() {
   }
 
   return (
-    <section id="builder" className="bg-surface">
+    <section id="builder" className="grid-paper border-b-[2.5px] border-ink bg-volt-tint">
       <div className="mx-auto max-w-6xl px-5 py-24">
         <div className="max-w-2xl">
-          <p className="eyebrow font-semibold text-ship">Try it</p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Build your child&apos;s next box</h2>
+          <span className="sticker bg-sun">Try it yourself</span>
+          <h2 className="mt-5 text-4xl font-extrabold leading-[1.05] sm:text-6xl">
+            Build your <span className="marker [--marker:var(--color-pink)]">next box</span>
+          </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
             Choose a project and tell us what you already have at home. The box rebuilds itself with only the parts that are
             missing.
@@ -62,15 +64,17 @@ export function KitBuilder() {
         <div className="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="flex flex-col gap-8">
             <fieldset>
-              <legend className="text-sm font-semibold">1. Pick a project</legend>
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              <legend className="font-display text-lg font-extrabold">1. Pick a project</legend>
+              <div className="mt-3 grid grid-cols-2 gap-3">
                 {PROJECTS.map((p) => {
                   const active = p.id === projectId;
                   return (
                     <label
                       key={p.id}
-                      className={`cursor-pointer rounded-xl border px-3.5 py-3 transition-colors ${
-                        active ? "border-ink bg-ink text-white" : "border-line bg-bg hover:border-ink/40"
+                      className={`cursor-pointer rounded-2xl border-[2.5px] border-ink px-3.5 py-3 transition-all ${
+                        active
+                          ? "translate-x-[2px] translate-y-[2px] bg-sun shadow-[1px_1px_0_var(--color-ink)]"
+                          : "bg-white shadow-[3px_3px_0_var(--color-ink)] hover:bg-sun-tint"
                       }`}
                     >
                       <input
@@ -81,8 +85,8 @@ export function KitBuilder() {
                         onChange={() => setProjectId(p.id)}
                         className="sr-only"
                       />
-                      <span className="block text-sm font-semibold leading-tight">{p.name}</span>
-                      <span className={`mt-1 block text-xs ${active ? "text-white/65" : "text-muted"}`}>
+                      <span className="block font-display text-[0.95rem] font-bold leading-tight">{p.name}</span>
+                      <span className="mt-1 block text-xs text-muted">
                         {p.level} &middot; {p.blurb}
                       </span>
                     </label>
@@ -93,14 +97,14 @@ export function KitBuilder() {
 
             <fieldset>
               <div className="flex flex-wrap items-end justify-between gap-2">
-                <legend className="text-sm font-semibold">2. What do you already have?</legend>
+                <legend className="font-display text-lg font-extrabold">2. What do you already have?</legend>
                 <div className="flex flex-wrap gap-1.5">
                   {PRESETS.map((preset) => (
                     <button
                       key={preset.label}
                       type="button"
                       onClick={() => setOwned(new Set(preset.owned))}
-                      className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-muted hover:border-ink/40 hover:text-ink"
+                      className="rounded-full border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold hover:bg-sun"
                     >
                       {preset.label}
                     </button>
@@ -114,14 +118,14 @@ export function KitBuilder() {
                   return (
                     <label
                       key={id}
-                      className={`flex cursor-pointer items-center gap-2 rounded-full border py-1.5 pl-2 pr-3 text-sm transition-colors ${
-                        has ? "border-own bg-own-tint text-ink" : "border-line bg-bg text-muted hover:border-ink/40"
-                      } ${needed ? "" : "opacity-70"}`}
+                      className={`flex cursor-pointer items-center gap-2 rounded-full border-2 border-ink py-1.5 pl-2 pr-3 text-sm font-semibold transition-colors ${
+                        has ? "bg-own text-white" : "bg-white hover:bg-sun-tint"
+                      } ${needed || has ? "" : "opacity-60"}`}
                     >
                       <input type="checkbox" checked={has} onChange={() => toggle(id)} className="sr-only" />
-                      <PartIcon id={id} className={`h-5 w-5 ${has ? "text-own" : ""}`} />
+                      <PartIcon id={id} className="h-5 w-5" />
                       {PARTS[id].name}
-                      {has && <span aria-hidden className="text-own">&#10003;</span>}
+                      {has && <span aria-hidden>&#10003;</span>}
                     </label>
                   );
                 })}
@@ -129,21 +133,15 @@ export function KitBuilder() {
             </fieldset>
           </div>
 
-          <div className="rounded-3xl border border-line bg-bg p-4 sm:p-6">
+          <div className="card p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm text-muted">{project.name}</p>
-                <p className="text-2xl font-semibold tracking-tight" aria-live="polite">
-                  {shipsCount === 0 ? "You have everything" : `${shipsCount} of ${totalCount} parts ship`}
+                <p className="text-sm font-semibold text-muted">{project.name}</p>
+                <p key={shipsCount} className="pop font-display text-3xl font-extrabold" aria-live="polite">
+                  {shipsCount === 0 ? "You have everything!" : `${shipsCount} of ${totalCount} parts ship`}
                 </p>
               </div>
-              <span
-                className={`rounded-full px-3 py-1 font-mono text-xs font-semibold ${
-                  shipsCount === 0 ? "bg-own-tint text-own" : "bg-ship-tint text-ship"
-                }`}
-              >
-                {size}
-              </span>
+              <span className={`sticker !text-sm ${shipsCount === 0 ? "bg-own text-white" : "bg-ship text-white"}`}>{size}</span>
             </div>
 
             <IsoScene
@@ -153,9 +151,9 @@ export function KitBuilder() {
               ariaLabel={`${ships.length} part types ship for the ${project.name}; ${reused.length} come from what you already have.`}
             />
 
-            <div className="grid gap-4 border-t border-line pt-4 text-sm sm:grid-cols-2">
+            <div className="grid gap-4 border-t-2 border-dashed border-ink/30 pt-4 text-sm sm:grid-cols-2">
               <div>
-                <p className="font-semibold text-ship">In the box</p>
+                <p className="font-display font-extrabold text-ship">In the box</p>
                 <ul className="mt-1.5 space-y-1 text-muted">
                   {ships.length === 0 && <li>Nothing. Start building today.</li>}
                   {ships.map(([id, n]) => (
@@ -167,7 +165,7 @@ export function KitBuilder() {
                 </ul>
               </div>
               <div>
-                <p className="font-semibold text-own">Skipped, you have it</p>
+                <p className="font-display font-extrabold text-own">Skipped, you have it</p>
                 <ul className="mt-1.5 space-y-1 text-muted">
                   {reused.length === 0 && <li>None yet</li>}
                   {reused.map(([id]) => (

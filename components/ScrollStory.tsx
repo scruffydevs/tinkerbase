@@ -116,52 +116,57 @@ export function ScrollStory() {
   const labCount = step === 0 ? 0 : step === 3 ? 9 : 6;
 
   return (
-    <section id="how" ref={section} className="relative" style={{ height: `${STEPS.length * 90 + 30}vh` }}>
+    <section
+      id="how"
+      ref={section}
+      className="dots relative border-b-[2.5px] border-ink bg-sun-tint"
+      style={{ height: `${STEPS.length * 90 + 30}vh` }}
+    >
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-5 pt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10 lg:pt-0">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-5 pt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10 lg:pt-6">
           <div className="order-2 lg:order-1">
-            <p className="eyebrow font-semibold text-ship">How the box is built</p>
-            <div className="relative mt-3 min-h-[240px] sm:min-h-[225px] lg:min-h-[250px]">
+            <span className="sticker bg-white text-ship">How the box is built</span>
+            <div className="relative mt-4 min-h-[240px] sm:min-h-[225px] lg:min-h-[250px]">
               {STEPS.map((s, i) => (
                 <div
                   key={s.title}
                   aria-hidden={i !== step}
                   className="absolute inset-0 transition-all duration-500"
-                  style={{ opacity: i === step ? 1 : 0, transform: `translateY(${(i - step) * 14}px)` }}
+                  style={{ opacity: i === step ? 1 : 0, transform: `translateY(${(i - step) * 18}px)` }}
                 >
-                  <p className="font-mono text-sm text-muted">{s.eyebrow}</p>
-                  <h2 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{s.title}</h2>
+                  <p className="font-display text-base font-bold text-volt">{s.eyebrow}</p>
+                  <h2 className="mt-1 text-4xl font-extrabold leading-[1.05] sm:text-5xl">{s.title}</h2>
                   <p className="mt-3 max-w-md text-base leading-relaxed text-muted sm:text-lg">{s.body}</p>
                 </div>
               ))}
             </div>
 
-            <dl className="mt-2 grid max-w-md grid-cols-3 gap-2">
-              <div className="rounded-xl border border-line bg-surface px-3 py-2.5">
-                <dt className="text-xs text-muted">Ships</dt>
-                <dd className="font-mono text-2xl font-semibold text-ship tabular-nums">{current.ships}</dd>
-              </div>
-              <div className="rounded-xl border border-line bg-surface px-3 py-2.5">
-                <dt className="text-xs text-muted">Reused</dt>
-                <dd className="font-mono text-2xl font-semibold text-own tabular-nums">{current.reused}</dd>
-              </div>
-              <div className="rounded-xl border border-line bg-surface px-3 py-2.5">
-                <dt className="text-xs text-muted">In the lab</dt>
-                <dd className="font-mono text-2xl font-semibold tabular-nums">{labCount}</dd>
-              </div>
+            <dl className="grid max-w-md grid-cols-3 gap-3">
+              {[
+                { label: "Ships", value: current.ships, cls: "bg-ship text-white" },
+                { label: "Reused", value: current.reused, cls: "bg-own text-white" },
+                { label: "In the lab", value: labCount, cls: "bg-white" },
+              ].map((s) => (
+                <div key={s.label} className={`rounded-2xl border-[2.5px] border-ink px-3 py-2.5 shadow-[3px_3px_0_var(--color-ink)] ${s.cls}`}>
+                  <dt className="text-xs font-semibold opacity-85">{s.label}</dt>
+                  <dd key={`${s.label}-${s.value}`} className="pop font-display text-3xl font-extrabold tabular-nums">
+                    {s.value}
+                  </dd>
+                </div>
+              ))}
             </dl>
 
-            <div className="mt-6 flex max-w-md gap-1.5" aria-hidden>
+            <div className="mt-6 flex max-w-md gap-2" aria-hidden>
               {STEPS.map((s, i) => (
-                <span key={s.title} className="h-1 flex-1 overflow-hidden rounded-full bg-line">
+                <span key={s.title} className="h-3 flex-1 overflow-hidden rounded-full border-2 border-ink bg-white">
                   <span
-                    className="block h-full rounded-full bg-ink transition-[width] duration-300"
+                    className="block h-full bg-ink transition-[width] duration-300"
                     style={{ width: `${Math.min(100, Math.max(0, (progress * STEPS.length - i) * 100))}%` }}
                   />
                 </span>
               ))}
             </div>
-            <p className="mt-2 font-mono text-xs text-muted">Scroll to play &middot; Example boxes</p>
+            <p className="mt-2 text-sm font-semibold text-muted">Keep scrolling to play &middot; Example boxes</p>
           </div>
 
           <div className="order-1 lg:order-2">
@@ -169,12 +174,12 @@ export function ScrollStory() {
               items={items}
               ariaLabel={`${current.eyebrow}: ${current.ships} parts ship in the box and ${current.reused} are reused from the lab.`}
             />
-            <div className="-mt-2 flex justify-center gap-5 text-xs text-muted">
-              <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-ship" /> Ships in the box
+            <div className="-mt-2 flex justify-center gap-3 text-sm font-semibold">
+              <span className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3 py-1">
+                <span className="h-3 w-3 rounded-full border-2 border-ink bg-ship" /> Ships in the box
               </span>
-              <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-own" /> Already in your lab
+              <span className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3 py-1">
+                <span className="h-3 w-3 rounded-full border-2 border-ink bg-own" /> Already in your lab
               </span>
             </div>
           </div>

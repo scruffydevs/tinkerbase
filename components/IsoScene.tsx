@@ -68,7 +68,7 @@ export function Tile({ part, state, qty }: { part: PartId; state: SceneItem["sta
 function Box() {
   const { x, y, wall } = BOX;
   const side = "rgba(201, 165, 112, 0.78)";
-  const edge = "1.5px solid rgba(120, 88, 46, 0.45)";
+  const edge = "2.5px solid #11193a";
   return (
     <>
       {/* floor */}
@@ -171,7 +171,7 @@ export function IsoScene({
     return () => ro.disconnect();
   }, []);
 
-  const label = dark ? "text-white/55" : "text-ink/45";
+  const label = dark ? "text-white/70" : "text-ink/70";
 
   return (
     <div ref={wrap} role="img" aria-label={ariaLabel} className={`relative aspect-[760/520] w-full ${className}`}>
@@ -189,8 +189,8 @@ export function IsoScene({
                   top: LAB.y,
                   width: LAB_W,
                   height: LAB_H,
-                  background: dark ? "rgba(255,255,255,0.04)" : "rgba(12,18,34,0.035)",
-                  border: dark ? "1.5px dashed rgba(255,255,255,0.18)" : "1.5px dashed rgba(12,18,34,0.18)",
+                  background: dark ? "rgba(255,255,255,0.04)" : "rgba(255,255,255,0.7)",
+                  border: dark ? "2px dashed rgba(255,255,255,0.3)" : "2.5px dashed #11193a",
                 }}
               />
               <p className={`eyebrow absolute font-semibold ${label}`} style={{ left: LAB.x + 4, top: LAB.y - 24 }}>

@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import type { PartId } from "@/lib/parts";
+import { PARTS, type PartId } from "@/lib/parts";
 import { IsoScene, type SceneItem } from "./IsoScene";
+import { PartIcon } from "./PartIcon";
 
 const FLOATING: PartId[] = ["nano", "driver", "ultrasonic", "motor", "chassis", "servo"];
 const ITEMS: SceneItem[] = FLOATING.map((part, i) => ({ key: part, part, zone: "float", slot: i, state: i < 2 ? "reused" : "new" }));
+const MARQUEE: PartId[] = ["nano", "breadboard", "led", "ultrasonic", "driver", "motor", "servo", "chassis", "line", "bluetooth", "buzzer", "battery"];
 
 export function Hero() {
   const [tilt, setTilt] = useState({ x: 56, z: -36 });
@@ -28,69 +30,86 @@ export function Hero() {
       const r = currentTarget.getBoundingClientRect();
       const dx = (clientX - r.left) / r.width - 0.5;
       const dy = (clientY - r.top) / r.height - 0.5;
-      setTilt({ x: 56 - dy * 8, z: -36 + dx * 12 });
+      setTilt({ x: 56 - dy * 8, z: -36 + dx * 14 });
     });
   }
 
   return (
-    <section
-      id="top"
-      onPointerMove={onMove}
-      onPointerLeave={() => setTilt({ x: 56, z: -36 })}
-      className="grid-night relative overflow-hidden bg-night text-white"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-ship/20 blur-[120px]"
-      />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 pb-16 pt-28 lg:grid-cols-[1fr_1fr] lg:pb-24 lg:pt-36">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-white/75">
-            <span className="h-1.5 w-1.5 rounded-full bg-ship" /> Launching first in India &middot; Join the waitlist
-          </p>
-          <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.25rem]">
-            Electronics kits that only send <span className="text-ship">what&apos;s new.</span>
-          </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
-            A monthly STEM subscription for kids about 10 to 14. One flat plan, a box with only the parts your child doesn&apos;t
-            already own, and an AI mentor for every build.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#waitlist" className="btn btn-primary">
-              Join the waitlist
-            </a>
-            <a href="#builder" className="btn btn-ghost">
-              Build a box &rarr;
-            </a>
+    <>
+      <section
+        id="top"
+        onPointerMove={onMove}
+        onPointerLeave={() => setTilt({ x: 56, z: -36 })}
+        className="grid-paper relative overflow-hidden"
+      >
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:pb-20 lg:pt-16">
+          <div>
+            <div className="flex flex-wrap gap-2.5">
+              <span className="sticker bg-sun">Kits for ages 10 to 14</span>
+              <span className="sticker bg-white">
+                <span className="h-2 w-2 rounded-full bg-ship" /> Launching in India
+              </span>
+            </div>
+            <h1 className="mt-6 text-5xl font-extrabold leading-[0.98] sm:text-6xl lg:text-[4.6rem]">
+              Build real robots.
+              <br />
+              Pay only for <span className="marker [--marker:var(--color-ship)]">what&apos;s new.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+              A monthly box of real electronics that only sends the parts your child doesn&apos;t own yet. Their lab grows,
+              nothing gets bought twice, and an AI mentor helps with every build.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#waitlist" className="btn btn-primary text-lg">
+                Join the waitlist
+              </a>
+              <a href="#builder" className="btn btn-white text-lg">
+                Build a box &rarr;
+              </a>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
+              <span className="rounded-full border-2 border-ink bg-volt-tint px-3 py-1">One flat plan</span>
+              <span className="rounded-full border-2 border-ink bg-ship-tint px-3 py-1">Only new parts ship</span>
+              <span className="rounded-full border-2 border-ink bg-own-tint px-3 py-1">AI mentor included</span>
+            </div>
           </div>
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
-            {[
-              ["Flat plan", "Mentor and projects included"],
-              ["New parts only", "Nothing bought twice"],
-              ["AI mentor", "Help for every build"],
-            ].map(([t, d]) => (
-              <div key={t}>
-                <dt className="text-sm font-semibold">{t}</dt>
-                <dd className="mt-1 text-xs leading-snug text-white/55">{d}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
 
-        <div className="relative">
-          <IsoScene
-            items={ITEMS}
-            showLab={false}
-            dark
-            boxLabel="Month 3 box"
-            tiltX={tilt.x}
-            rotZ={tilt.z}
-            offset={narrow ? [-150, 30] : [-190, 40]}
-            zoom={narrow ? 1.02 : 1.55}
-            ariaLabel="A TinkerBase box with electronics parts floating above it"
-          />
+          <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+            <div aria-hidden className="absolute inset-2 rotate-3 rounded-[2rem] border-[2.5px] border-ink bg-volt" />
+            <div className="relative -rotate-1 rounded-[2rem] border-[2.5px] border-ink bg-volt-tint p-3 shadow-[6px_6px_0_var(--color-ink)]">
+              <IsoScene
+                items={ITEMS}
+                showLab={false}
+                boxLabel="Month 3 box"
+                tiltX={tilt.x}
+                rotZ={tilt.z}
+                offset={narrow ? [-150, 110] : [-150, 105]}
+                zoom={narrow ? 2 : 1.8}
+                ariaLabel="A TinkerBase box with electronics parts floating above it"
+              />
+            </div>
+            <span className="sticker float absolute -left-3 -top-3 bg-sun [--r:-6deg]">Only new parts!</span>
+            <span className="sticker float absolute -right-3 bottom-16 bg-own text-white [--r:5deg]" style={{ animationDelay: "-1.5s" }}>
+              Already yours &#10003;
+            </span>
+            <span className="sticker float absolute -bottom-3 left-8 bg-pink [--r:3deg]" style={{ animationDelay: "-3s" }}>
+              AI mentor inside
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div className="overflow-hidden border-y-[2.5px] border-ink bg-ink py-3 text-paper" aria-hidden>
+        <div className="marquee flex w-max gap-8">
+          {[...MARQUEE, ...MARQUEE].map((id, i) => (
+            <span key={i} className="flex items-center gap-2 font-display text-lg font-bold">
+              <PartIcon id={id} className="h-6 w-6 text-sun" />
+              {PARTS[id].name}
+              <span className="ml-6 text-ship">&#9679;</span>
+            </span>
+          ))}
         </div>
       </div>
-    </section>
+    </>
   );
 }

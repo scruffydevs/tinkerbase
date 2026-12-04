@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 const FAQS = [
   {
     q: "Who is TinkerBase for?",
-    a: "Children about 10 to 14 who like to build, take things apart or play with gadgets. Parents sign up and manage the subscription; kids do the building.",
+    a: "Kids about 10 to 14 who like to build, take things apart or play with gadgets. Parents sign up and manage the subscription; kids do the building.",
   },
   {
     q: "How does the pricing work?",
@@ -29,24 +29,28 @@ const FAQS = [
 
 export function Faq() {
   return (
-    <section id="faq" className="mx-auto grid max-w-6xl gap-10 px-5 py-24 lg:grid-cols-[0.7fr_1.3fr]">
-      <Reveal>
-        <p className="eyebrow font-semibold text-ship">FAQ</p>
-        <h2 className="mt-3 text-4xl font-semibold tracking-tight">Questions parents ask</h2>
-      </Reveal>
-      <div className="divide-y divide-line border-y border-line">
-        {FAQS.map((f) => (
-          <details key={f.q} className="group py-5 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium">
-              {f.q}
-              <span
-                aria-hidden
-                className="relative h-4 w-4 shrink-0 before:absolute before:left-0 before:top-1/2 before:h-0.5 before:w-4 before:-translate-y-1/2 before:bg-ink after:absolute after:left-1/2 after:top-0 after:h-4 after:w-0.5 after:-translate-x-1/2 after:bg-ink after:transition-transform group-open:after:scale-y-0"
-              />
-            </summary>
-            <p className="mt-3 max-w-2xl leading-relaxed text-muted">{f.a}</p>
-          </details>
-        ))}
+    <section id="faq" className="border-b-[2.5px] border-ink bg-paper-deep">
+      <div className="mx-auto max-w-3xl px-5 py-24">
+        <Reveal className="text-center">
+          <span className="sticker bg-volt text-white">FAQ</span>
+          <h2 className="mt-5 text-4xl font-extrabold sm:text-5xl">Questions parents ask</h2>
+        </Reveal>
+        <div className="mt-10 flex flex-col gap-4">
+          {FAQS.map((f) => (
+            <details key={f.q} className="card group p-5 open:bg-sun-tint [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">
+                {f.q}
+                <span
+                  aria-hidden
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[2.5px] border-ink bg-sun text-2xl leading-none transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

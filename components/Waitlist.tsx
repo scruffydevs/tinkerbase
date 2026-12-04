@@ -10,7 +10,7 @@ const AGES = [
 ];
 
 const field =
-  "mt-1.5 w-full rounded-xl border border-line bg-bg px-4 py-3 text-[0.95rem] text-ink transition-colors placeholder:text-muted/60 focus:border-ink focus:bg-white focus:outline-none";
+  "mt-1.5 w-full rounded-xl border-[2.5px] border-ink bg-white px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/60 focus:bg-sun-tint focus:outline-none";
 
 export function Waitlist() {
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -44,32 +44,32 @@ export function Waitlist() {
   }
 
   return (
-    <section id="waitlist" className="grid-night relative overflow-hidden bg-night text-white">
-      <div aria-hidden className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-ship/20 blur-[120px]" />
+    <section id="waitlist" className="relative overflow-hidden border-b-[2.5px] border-ink bg-ship text-white">
+      <div aria-hidden className="dots pointer-events-none absolute inset-0 opacity-40" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 lg:grid-cols-[1fr_1fr]">
         <div>
-          <p className="eyebrow font-semibold text-ship">Early access</p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Start your child&apos;s lab</h2>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-white/65">
+          <span className="sticker bg-sun text-ink">Early access</span>
+          <h2 className="mt-5 text-4xl font-extrabold leading-[1.05] sm:text-6xl">Start your child&apos;s lab</h2>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-white/90">
             Join the waitlist to hear first when TinkerBase launches. No card and no commitment.
           </p>
-          <ul className="mt-8 space-y-3 text-sm text-white/75">
+          <ul className="mt-8 space-y-3 font-semibold">
             {["First access when boxes open", "Launch pricing before anyone else", "Updates only, never spam"].map((t) => (
               <li key={t} className="flex items-center gap-2.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-ship" />
+                <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-ink bg-sun text-xs text-ink">&#10003;</span>
                 {t}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-3xl bg-white p-6 text-ink shadow-2xl shadow-black/40 sm:p-8">
+        <div className="card bg-paper p-6 text-ink sm:p-8">
           {status === "done" ? (
             <div role="status" className="py-10 text-center">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-own-tint text-xl text-own">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-[2.5px] border-ink bg-own text-2xl text-white">
                 &#10003;
               </span>
-              <p className="mt-4 text-2xl font-semibold tracking-tight">You&apos;re on the list</p>
+              <p className="mt-4 font-display text-3xl font-extrabold">You&apos;re on the list! 🎉</p>
               <p className="mt-2 text-muted">We&apos;ll email you before launch with early-access details.</p>
             </div>
           ) : (
@@ -121,7 +121,7 @@ export function Waitlist() {
                 </p>
               )}
 
-              <button type="submit" disabled={status === "sending"} className="btn btn-primary mt-1 w-full">
+              <button type="submit" disabled={status === "sending"} className="btn btn-sun mt-1 w-full text-lg">
                 {status === "sending" ? "Joining…" : "Join the waitlist"}
               </button>
             </form>
