@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { PartId } from "@/lib/parts";
 import { PARTS } from "@/lib/parts";
+import { BlueprintStudio } from "./BlueprintStudio";
 import { PartIcon } from "./PartIcon";
 import { Reveal, useInView } from "./Reveal";
 
@@ -40,7 +41,8 @@ export function MentorPreview() {
 
   return (
     <section id="mentor" className="grid-night border-b-[2.5px] border-ink bg-ink text-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mx-auto max-w-6xl px-5 py-24">
+      <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
           <span className="sticker bg-pink text-ink">AI mentor</span>
           <h2 className="mt-5 text-4xl font-extrabold leading-[1.05] sm:text-6xl">
@@ -112,6 +114,8 @@ export function MentorPreview() {
             </ul>
           </div>
         </div>
+      </div>
+      <BlueprintStudio />
       </div>
     </section>
   );

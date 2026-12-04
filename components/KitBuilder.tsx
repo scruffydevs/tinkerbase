@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { PARTS, PART_ORDER, PROJECTS, type PartId } from "@/lib/parts";
 import { IsoScene, type SceneItem } from "./IsoScene";
 import { PartIcon } from "./PartIcon";
+import { ProjectArt } from "./ProjectArt";
 
 // Interactive: pick a project and tick what you already own. The 3D box rebuilds to show only what would ship.
 
@@ -142,6 +143,14 @@ export function KitBuilder() {
                 </p>
               </div>
               <span className={`sticker !text-sm ${shipsCount === 0 ? "bg-own text-white" : "bg-ship text-white"}`}>{size}</span>
+            </div>
+
+            <div className="grid-paper mt-4 overflow-hidden rounded-2xl border-[2.5px] border-ink bg-sun-tint">
+              <div className="flex items-center justify-between gap-2 px-3 pt-3">
+                <span className="sticker bg-white !px-2.5 !py-0.5 !text-xs">&#9654; What you&apos;ll build</span>
+                <span className="text-xs font-semibold text-muted">{project.blurb}</span>
+              </div>
+              <ProjectArt id={project.id} mode="live" className="mx-auto block h-auto w-full max-w-md" />
             </div>
 
             <IsoScene

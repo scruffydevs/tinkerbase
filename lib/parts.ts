@@ -73,6 +73,7 @@ export type Project = {
   category: Category;
   blurb: string;
   needs: Partial<Record<PartId, number>>;
+  steps: string[];
 };
 
 export const PROJECTS: Project[] = [
@@ -82,6 +83,7 @@ export const PROJECTS: Project[] = [
     category: "Electronics",
     blurb: "Timing and digital outputs",
     needs: { nano: 1, breadboard: 1, wires: 1, led: 3, resistor: 3 },
+    steps: ["Push the Nano and three LEDs into the breadboard","Add a resistor to each LED and wire them to pins","Upload the timing code and watch the lights cycle"],
   },
   {
     id: "solar",
@@ -89,6 +91,7 @@ export const PROJECTS: Project[] = [
     category: "Science",
     blurb: "Turn sunlight into motion",
     needs: { solar: 1, motor: 1, wires: 1 },
+    steps: ["Clip the fan blade onto the motor shaft","Connect the solar panel wires to the motor","Take it into the sun and watch it spin"],
   },
   {
     id: "hydraulic",
@@ -96,6 +99,7 @@ export const PROJECTS: Project[] = [
     category: "Engineering",
     blurb: "Lift things with water pressure",
     needs: { syringe: 4, gears: 1 },
+    steps: ["Build the arm frame and hinge from the gear set","Fill two syringes with water and join them with tubing","Push one plunger to lift the arm"],
   },
   {
     id: "crane",
@@ -103,6 +107,7 @@ export const PROJECTS: Project[] = [
     category: "Science",
     blurb: "Make a magnet you can switch on",
     needs: { magnet: 1, battery: 1, wires: 1, gears: 1, motor: 1 },
+    steps: ["Wind the coil around the iron core to make an electromagnet","Hang it from the crane and connect the battery","Switch on to pick up, switch off to drop"],
   },
   {
     id: "chemistry",
@@ -110,6 +115,7 @@ export const PROJECTS: Project[] = [
     category: "Science",
     blurb: "Acids, bases and indicators",
     needs: { flask: 1 },
+    steps: ["Make the indicator from the lab set","Add drops of lemon juice, then soap water","Watch the colour change and record the pH"],
   },
   {
     id: "alarm",
@@ -117,6 +123,7 @@ export const PROJECTS: Project[] = [
     category: "Electronics",
     blurb: "Measure distance with sound",
     needs: { nano: 1, breadboard: 1, wires: 1, ultrasonic: 1, buzzer: 1 },
+    steps: ["Fit the distance sensor and buzzer to the breadboard","Wire them to the Nano pins","Upload the code: it beeps faster as things get closer"],
   },
   {
     id: "obstacle",
@@ -124,6 +131,7 @@ export const PROJECTS: Project[] = [
     category: "Robotics",
     blurb: "Sense, steer and drive",
     needs: { nano: 1, wires: 1, driver: 1, motor: 2, chassis: 1, battery: 1, ultrasonic: 1, servo: 1 },
+    steps: ["Mount the motors, wheels and sensor on the chassis","Wire the motor driver, battery and Nano","Upload the code: it drives, spots walls and turns"],
   },
   {
     id: "line",
@@ -131,5 +139,6 @@ export const PROJECTS: Project[] = [
     category: "Robotics",
     blurb: "Feedback loops and tuning",
     needs: { nano: 1, wires: 1, driver: 1, motor: 2, chassis: 1, battery: 1, line: 2 },
+    steps: ["Fix two line sensors under the front of the chassis","Wire the sensors and motor driver to the Nano","Draw a black track and tune it to follow the line"],
   },
 ];
