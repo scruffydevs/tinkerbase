@@ -1,113 +1,268 @@
 @import "tailwindcss";
 
-/* TinkerBase brand: warm workshop paper, deep navy ink, and four bright "wire" colours. */
+/*
+  TinkerBase design system.
+  Two meaning colours are used everywhere: orange = ships in this month's box, green = already in your lab.
+*/
 @theme {
-  --color-paper: #fbf6ea;
-  --color-paper-deep: #f3ead6;
-  --color-ink: #11193a;
-  --color-ink-soft: #4b5373;
-  --color-signal: #ff5a1f;
-  --color-signal-tint: #ffe4d8;
-  --color-volt: #2c55ff;
-  --color-volt-tint: #dfe6ff;
-  --color-mint: #12b886;
-  --color-mint-tint: #d6f5ea;
-  --color-sun: #ffc83d;
-  --color-sun-tint: #fff1c7;
+  --color-bg: #f5f4ef;
+  --color-surface: #ffffff;
+  --color-ink: #0c1222;
+  --color-muted: #5a6275;
+  --color-line: #e2e0d8;
+  --color-night: #0a0f1e;
+  --color-night-2: #121a2e;
+  --color-ship: #ff5a1f;
+  --color-ship-tint: #fff0e8;
+  --color-own: #0f9f78;
+  --color-own-tint: #e2f5ee;
+  --color-kraft: #dcc29a;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+html,
 body {
-  background: var(--color-paper);
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ship);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.35rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-primary {
+  background: var(--color-ship);
+  color: #fff;
+  box-shadow: 0 8px 24px -10px rgb(255 90 31 / 0.7);
+}
+.btn-primary:hover {
+  background: #ff6b33;
+}
+.btn-ghost {
+  background: rgb(255 255 255 / 0.06);
+  color: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+.btn-ghost:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.btn-outline {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Faint blueprint grid for dark sections */
+.grid-night {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal[data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 3D isometric scene ---------- */
+.iso-stage {
+  perspective: 2200px;
+  perspective-origin: 50% 40%;
+}
+.iso-world,
+.iso-world * {
+  transform-style: preserve-3d;
+}
+.iso-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.iso-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 68px;
+  height: 68px;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.5s ease;
+}
+.tile-base,
+.tile-top {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.tile-base {
+  background: #b9c0cf;
+}
+.tile-top {
+  transform: translateZ(10px);
+  background: #fff;
+  border: 1.5px solid #d5d9e2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #33405c;
+  transition:
+    border-color 0.4s ease,
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.tile-top svg {
+  width: 36px;
+  height: 36px;
+}
+.tile-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  color: #4b5568;
+  white-space: nowrap;
+}
+.tile-qty {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 1px 4px;
+  background: var(--color-ink);
+  color: #fff;
+}
+.tile[data-state="new"] .tile-top {
+  border-color: var(--color-ship);
+  background: #fffaf7;
+  color: var(--color-ship);
+  box-shadow: 0 0 0 3px rgb(255 90 31 / 0.15);
+}
+.tile[data-state="new"] .tile-base {
+  background: #e0a184;
+}
+.tile[data-state="reused"] .tile-top {
+  border-color: var(--color-own);
+  background: #f6fcf9;
+  color: var(--color-own);
+  box-shadow: 0 0 0 3px rgb(15 159 120 / 0.18);
+}
+.tile[data-state="reused"] .tile-base {
+  background: #8cc9b5;
+}
+.tile[data-state="idle"] .tile-top {
+  opacity: 0.9;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateZ(0);
+  }
+  50% {
+    transform: translateZ(16px);
+  }
+}
+.bob {
+  animation: bob 4.5s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fadeUp 0.45s ease both;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* Faint engineering-paper grid, used behind the hero. */
-.grid-paper {
-  background-image:
-    linear-gradient(to right, rgb(17 25 58 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(17 25 58 / 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-/* Chunky buttons with a hard offset shadow, like a sticker you can press. */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 2.5px solid var(--color-ink);
-  border-radius: 999px;
-  padding: 0.8rem 1.5rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1;
-  box-shadow: 4px 4px 0 var(--color-ink);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-  cursor: pointer;
-}
-.btn:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--color-ink);
-}
-.btn:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--color-ink);
-}
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-.btn-signal {
-  background: var(--color-signal);
-  color: #fff;
-}
-.btn-sun {
-  background: var(--color-sun);
-  color: var(--color-ink);
-}
-
-/* Cards: thick outline plus offset shadow, matching the buttons. */
-.card {
-  border: 2.5px solid var(--color-ink);
-  border-radius: 1.25rem;
-  background: #fff;
-  box-shadow: 5px 5px 0 var(--color-ink);
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-volt);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--r, 0deg));
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
-  50% {
-    transform: translateY(-8px) rotate(var(--r, 0deg));
-  }
-}
-.float {
-  animation: float 5s ease-in-out infinite;
 }

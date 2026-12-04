@@ -10,7 +10,7 @@ const AGES = [
 ];
 
 const field =
-  "mt-1.5 w-full rounded-xl border-2 border-ink bg-white px-4 py-3 text-base placeholder:text-ink-soft/60";
+  "mt-1.5 w-full rounded-xl border border-line bg-bg px-4 py-3 text-[0.95rem] text-ink transition-colors placeholder:text-muted/60 focus:border-ink focus:bg-white focus:outline-none";
 
 export function Waitlist() {
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -44,45 +44,49 @@ export function Waitlist() {
   }
 
   return (
-    <section id="waitlist" className="border-t-2 border-ink bg-signal">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 lg:grid-cols-[1fr_1.05fr]">
-        <div className="text-white">
-          <h2 className="font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            Get your child&apos;s lab started
-          </h2>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-white/90">
-            Join the waitlist for early access. No card, no commitment. We&apos;ll email you before launch.
+    <section id="waitlist" className="grid-night relative overflow-hidden bg-night text-white">
+      <div aria-hidden className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-ship/20 blur-[120px]" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 lg:grid-cols-[1fr_1fr]">
+        <div>
+          <p className="eyebrow font-semibold text-ship">Early access</p>
+          <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Start your child&apos;s lab</h2>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-white/65">
+            Join the waitlist to hear first when TinkerBase launches. No card and no commitment.
           </p>
+          <ul className="mt-8 space-y-3 text-sm text-white/75">
+            {["First access when boxes open", "Launch pricing before anyone else", "Updates only, never spam"].map((t) => (
+              <li key={t} className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-ship" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="card bg-paper p-6 sm:p-8">
+        <div className="rounded-3xl bg-white p-6 text-ink shadow-2xl shadow-black/40 sm:p-8">
           {status === "done" ? (
-            <div role="status" className="py-6 text-center">
-              <p className="font-display text-3xl font-extrabold">You&apos;re on the list!</p>
-              <p className="mt-3 text-lg text-ink-soft">
-                Thank you. We&apos;ll email you before launch with early-access details.
-              </p>
+            <div role="status" className="py-10 text-center">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-own-tint text-xl text-own">
+                &#10003;
+              </span>
+              <p className="mt-4 text-2xl font-semibold tracking-tight">You&apos;re on the list</p>
+              <p className="mt-2 text-muted">We&apos;ll email you before launch with early-access details.</p>
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-              <label className="block font-semibold">
-                Your first name
-                <input name="name" autoComplete="given-name" maxLength={80} className={field} placeholder="Anita" />
-              </label>
-              <label className="block font-semibold">
-                Your email <span className="text-signal">*</span>
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  className={field}
-                  placeholder="you@example.com"
-                />
-              </label>
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block font-semibold">
-                  Your child&apos;s age
+                <label className="block text-sm font-medium">
+                  First name
+                  <input name="name" autoComplete="given-name" maxLength={80} className={field} placeholder="Anita" />
+                </label>
+                <label className="block text-sm font-medium">
+                  Email <span className="text-ship">*</span>
+                  <input name="email" type="email" required autoComplete="email" className={field} placeholder="you@example.com" />
+                </label>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block text-sm font-medium">
+                  Child&apos;s age
                   <select name="childAge" defaultValue="" className={field}>
                     <option value="">Prefer not to say</option>
                     {AGES.map((a) => (
@@ -92,7 +96,7 @@ export function Waitlist() {
                     ))}
                   </select>
                 </label>
-                <label className="block font-semibold">
+                <label className="block text-sm font-medium">
                   City
                   <input name="city" autoComplete="address-level2" maxLength={80} className={field} placeholder="Bengaluru" />
                 </label>
@@ -106,22 +110,19 @@ export function Waitlist() {
                 </label>
               </div>
 
-              <label className="flex items-start gap-3 text-sm leading-snug text-ink-soft">
-                <input name="consent" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-signal" />
-                <span>
-                  I&apos;m a parent or guardian and I&apos;m happy for TinkerBase to email me about launch. I can unsubscribe
-                  any time.
-                </span>
+              <label className="flex items-start gap-3 text-sm leading-snug text-muted">
+                <input name="consent" type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#ff5a1f]" />
+                <span>I&apos;m a parent or guardian and happy for TinkerBase to email me about launch. I can unsubscribe any time.</span>
               </label>
 
               {error && (
-                <p role="alert" className="rounded-xl border-2 border-ink bg-signal-tint px-4 py-2.5 font-semibold">
+                <p role="alert" className="rounded-xl bg-ship-tint px-4 py-2.5 text-sm font-medium text-ship">
                   {error}
                 </p>
               )}
 
-              <button type="submit" disabled={status === "sending"} className="btn btn-sun w-full text-lg">
-                {status === "sending" ? "Sending…" : "Join the waitlist"}
+              <button type="submit" disabled={status === "sending"} className="btn btn-primary mt-1 w-full">
+                {status === "sending" ? "Joining…" : "Join the waitlist"}
               </button>
             </form>
           )}

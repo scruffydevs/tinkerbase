@@ -1,97 +1,94 @@
-function Robot() {
-  return (
-    <svg viewBox="0 0 420 380" role="img" aria-label="A friendly robot car built from a kit" className="h-auto w-full">
-      <ellipse cx="210" cy="352" rx="150" ry="16" fill="#11193a" opacity="0.12" />
-      {/* wheels */}
-      {[120, 300].map((x) => (
-        <g key={x}>
-          <circle cx={x} cy="302" r="42" fill="#11193a" />
-          <circle cx={x} cy="302" r="17" fill="#ffc83d" stroke="#11193a" strokeWidth="4" />
-          <circle cx={x} cy="302" r="5" fill="#11193a" />
-        </g>
-      ))}
-      {/* antenna */}
-      <path d="M210 150V96" stroke="#11193a" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="210" cy="82" r="17" fill="#ff5a1f" stroke="#11193a" strokeWidth="5" />
-      {/* body */}
-      <rect x="62" y="148" width="296" height="146" rx="38" fill="#ffc83d" stroke="#11193a" strokeWidth="6" />
-      {/* eyes: the distance sensor */}
-      {[148, 272].map((x) => (
-        <g key={x}>
-          <circle cx={x} cy="212" r="38" fill="#fff" stroke="#11193a" strokeWidth="6" />
-          <circle cx={x} cy="212" r="21" fill="#11193a" />
-          <circle cx={x + 7} cy="205" r="7" fill="#fff" />
-        </g>
-      ))}
-      <path d="M180 266q30 20 60 0" fill="none" stroke="#11193a" strokeWidth="6" strokeLinecap="round" />
-      {/* bolts */}
-      {[82, 338].map((x) => (
-        <circle key={x} cx={x} cy="168" r="6" fill="#11193a" />
-      ))}
-      {/* wire running out of the robot */}
-      <path d="M358 214h26q16 0 16-16v-40" fill="none" stroke="#2c55ff" strokeWidth="6" strokeLinecap="round" strokeDasharray="2 12" />
-    </svg>
-  );
-}
+"use client";
 
-function Chip({ className, color, children }: { className: string; color: string; children: React.ReactNode }) {
-  return (
-    <span
-      className={`float card absolute px-3.5 py-2 font-display text-sm font-bold ${color} ${className}`}
-      style={{ boxShadow: "3px 3px 0 var(--color-ink)" }}
-    >
-      {children}
-    </span>
-  );
-}
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import type { PartId } from "@/lib/parts";
+import { IsoScene, type SceneItem } from "./IsoScene";
+
+const FLOATING: PartId[] = ["nano", "driver", "ultrasonic", "motor", "chassis", "servo"];
+const ITEMS: SceneItem[] = FLOATING.map((part, i) => ({ key: part, part, zone: "float", slot: i, state: i < 2 ? "reused" : "new" }));
 
 export function Hero() {
+  const [tilt, setTilt] = useState({ x: 56, z: -36 });
+  const [narrow, setNarrow] = useState(false);
+  const frame = useRef(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  function onMove(e: PointerEvent<HTMLElement>) {
+    if (e.pointerType !== "mouse") return;
+    const { clientX, clientY, currentTarget } = e;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const r = currentTarget.getBoundingClientRect();
+      const dx = (clientX - r.left) / r.width - 0.5;
+      const dy = (clientY - r.top) / r.height - 0.5;
+      setTilt({ x: 56 - dy * 8, z: -36 + dx * 12 });
+    });
+  }
+
   return (
-    <section id="top" className="grid-paper border-b-2 border-ink">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 md:grid-cols-[1.05fr_0.95fr] md:pb-24 md:pt-20">
+    <section
+      id="top"
+      onPointerMove={onMove}
+      onPointerLeave={() => setTilt({ x: 56, z: -36 })}
+      className="grid-night relative overflow-hidden bg-night text-white"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-ship/20 blur-[120px]"
+      />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 pb-16 pt-28 lg:grid-cols-[1fr_1fr] lg:pb-24 lg:pt-36">
         <div>
-          <p className="inline-block rounded-full border-2 border-ink bg-sun px-4 py-1.5 text-sm font-bold">
-            Monthly STEM kits for kids about 10 to 14
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-white/75">
+            <span className="h-1.5 w-1.5 rounded-full bg-ship" /> Launching first in India &middot; Join the waitlist
           </p>
-          <h1 className="mt-5 font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            Build real robots.
-            <br />
-            <span className="relative inline-block">
-              <span className="relative z-10">Pay only for what&apos;s new.</span>
-              <span aria-hidden className="absolute -bottom-1 left-0 z-0 h-4 w-full -skew-x-6 bg-signal/70" />
-            </span>
+          <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.25rem]">
+            Electronics kits that only send <span className="text-ship">what&apos;s new.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-            TinkerBase sends a kit every month with only the parts your child doesn&apos;t own yet. Their lab grows, nothing is
-            bought twice, and an AI mentor guides every build.
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
+            A monthly STEM subscription for kids about 10 to 14. One flat plan, a box with only the parts your child doesn&apos;t
+            already own, and an AI mentor for every build.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a href="#waitlist" className="btn btn-signal text-lg">
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#waitlist" className="btn btn-primary">
               Join the waitlist
             </a>
-            <a href="#how" className="btn bg-white text-lg">
-              See how it works
+            <a href="#builder" className="btn btn-ghost">
+              Build a box &rarr;
             </a>
           </div>
-          <p className="mt-6 text-sm font-semibold text-ink-soft">
-            Parents sign up &middot; Kids build &middot; Launching first in India
-          </p>
+          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
+            {[
+              ["Flat plan", "Mentor and projects included"],
+              ["New parts only", "Nothing bought twice"],
+              ["AI mentor", "Help for every build"],
+            ].map(([t, d]) => (
+              <div key={t}>
+                <dt className="text-sm font-semibold">{t}</dt>
+                <dd className="mt-1 text-xs leading-snug text-white/55">{d}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md md:max-w-none">
-          <div className="absolute inset-4 -z-0 rotate-3 rounded-[2rem] border-2 border-ink bg-volt-tint" aria-hidden />
-          <div className="relative p-6">
-            <Robot />
-            <Chip className="left-0 top-4 [--r:-6deg]" color="bg-mint-tint">
-              Arduino Nano
-            </Chip>
-            <Chip className="right-0 top-14 [--r:5deg]" color="bg-signal-tint">
-              Motor driver
-            </Chip>
-            <Chip className="bottom-10 left-2 [--r:4deg]" color="bg-sun-tint">
-              Distance sensor
-            </Chip>
-          </div>
+        <div className="relative">
+          <IsoScene
+            items={ITEMS}
+            showLab={false}
+            dark
+            boxLabel="Month 3 box"
+            tiltX={tilt.x}
+            rotZ={tilt.z}
+            offset={narrow ? [-150, 30] : [-190, 40]}
+            zoom={narrow ? 1.02 : 1.55}
+            ariaLabel="A TinkerBase box with electronics parts floating above it"
+          />
         </div>
       </div>
     </section>
