@@ -123,11 +123,43 @@ const PATHS: Record<PartId, React.ReactNode> = {
       <path d="M8 40h32" strokeDasharray="3 3" />
     </>
   ),
-  bluetooth: (
+  solar: (
     <>
-      <rect x="10" y="14" width="28" height="22" rx="2" />
-      <path d="M14 14V9l4 2-4 2" />
-      <path d="M21 21l6 6-3 3V18l3 3-6 6" />
+      <path d="M8 30l6-18h26l-6 18z" />
+      <path d="M17 21h20M11 21h0M20 12l-6 18M30 12l-6 18" />
+      <path d="M24 30v8M16 40h16" />
+      <circle cx="9" cy="9" r="3" />
+    </>
+  ),
+  magnet: (
+    <>
+      <path d="M12 9h8v15a4 4 0 0 0 8 0V9h8v15a12 12 0 0 1-24 0z" />
+      <path d="M12 15h8M28 15h8" />
+      <path d="M18 42l2-4M24 43v-4M30 42l-2-4" />
+    </>
+  ),
+  syringe: (
+    <>
+      <rect x="10" y="18" width="22" height="12" rx="1.5" />
+      <path d="M32 24h7M39 18v12M4 24h6" />
+      <path d="M15 18v4M20 18v4M25 18v4" />
+    </>
+  ),
+  gears: (
+    <>
+      <circle cx="18" cy="20" r="7" />
+      <circle cx="18" cy="20" r="2" />
+      <path d="M18 9v4M18 27v4M7 20h4M25 20h4M10 12l3 3M23 25l3 3M10 28l3-3M23 15l3-3" />
+      <circle cx="33" cy="33" r="5" />
+      <path d="M33 25v3M33 38v3M25 33h3M38 33h3" />
+    </>
+  ),
+  flask: (
+    <>
+      <path d="M19 7h10M21 7v12L11 38a3 3 0 0 0 3 4h20a3 3 0 0 0 3-4L27 19V7" />
+      <path d="M15 31h18" />
+      <circle cx="21" cy="36" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="27" cy="34" r="1" fill="currentColor" stroke="none" />
     </>
   ),
 };

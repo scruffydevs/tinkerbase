@@ -60,8 +60,8 @@ function Chart() {
 const BENEFITS = [
   { t: "Fair on your wallet", d: "No repeat purchases and no piles of unused parts.", bg: "bg-sun-tint", icon: "₹" },
   { t: "Safe by design", d: "Low-voltage projects on USB and AA batteries. No mains power, no soldering.", bg: "bg-own-tint", icon: "✓" },
-  { t: "No expertise needed", d: "The mentor answers the questions, so you don't have to know electronics.", bg: "bg-volt-tint", icon: "?" },
-  { t: "Real skills", d: "Kids build, debug and invent with real hardware, not just screens.", bg: "bg-ship-tint", icon: "⚡" },
+  { t: "No expertise needed", d: "The mentor answers the questions, so you don't need to know science or electronics.", bg: "bg-volt-tint", icon: "?" },
+  { t: "Real skills", d: "Kids experiment, build and invent with real parts, not just screens.", bg: "bg-ship-tint", icon: "⚡" },
 ];
 
 export function Model() {

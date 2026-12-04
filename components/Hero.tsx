@@ -7,7 +7,7 @@ import { PartIcon } from "./PartIcon";
 
 const FLOATING: PartId[] = ["nano", "driver", "ultrasonic", "motor", "chassis", "servo"];
 const ITEMS: SceneItem[] = FLOATING.map((part, i) => ({ key: part, part, zone: "float", slot: i, state: i < 2 ? "reused" : "new" }));
-const MARQUEE: PartId[] = ["nano", "breadboard", "led", "ultrasonic", "driver", "motor", "servo", "chassis", "line", "bluetooth", "buzzer", "battery"];
+const MARQUEE: PartId[] = ["nano", "solar", "led", "flask", "motor", "magnet", "ultrasonic", "syringe", "servo", "gears", "chassis", "battery"];
 
 export function Hero() {
   const [tilt, setTilt] = useState({ x: 56, z: -36 });
@@ -45,19 +45,19 @@ export function Hero() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:pb-20 lg:pt-16">
           <div>
             <div className="flex flex-wrap gap-2.5">
-              <span className="sticker bg-sun">Kits for ages 10 to 14</span>
+              <span className="sticker bg-sun">STEM kits for ages 10 to 14</span>
               <span className="sticker bg-white">
                 <span className="h-2 w-2 rounded-full bg-ship" /> Launching in India
               </span>
             </div>
             <h1 className="mt-6 text-5xl font-extrabold leading-[0.98] sm:text-6xl lg:text-[4.6rem]">
-              Build real robots.
+              Build, experiment, invent.
               <br />
               Pay only for <span className="marker [--marker:var(--color-ship)]">what&apos;s new.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-              A monthly box of real electronics that only sends the parts your child doesn&apos;t own yet. Their lab grows,
-              nothing gets bought twice, and an AI mentor helps with every build.
+              A monthly STEM box, from science experiments and electronics to robotics and engineering, that only sends the
+              parts your child doesn&apos;t own yet. Their lab grows, nothing gets bought twice, and an AI mentor helps with every build.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href="#waitlist" className="btn btn-primary text-lg">
@@ -85,7 +85,7 @@ export function Hero() {
                 rotZ={tilt.z}
                 offset={narrow ? [-150, 110] : [-150, 105]}
                 zoom={narrow ? 2 : 1.8}
-                ariaLabel="A TinkerBase box with electronics parts floating above it"
+                ariaLabel="A TinkerBase box with STEM kit parts floating above it"
               />
             </div>
             <span className="sticker float absolute -left-3 -top-3 bg-sun [--r:-6deg]">Only new parts!</span>

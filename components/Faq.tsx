@@ -3,7 +3,11 @@ import { Reveal } from "./Reveal";
 const FAQS = [
   {
     q: "Who is TinkerBase for?",
-    a: "Kids about 10 to 14 who like to build, take things apart or play with gadgets. Parents sign up and manage the subscription; kids do the building.",
+    a: "Kids about 10 to 14 who like to experiment, build, take things apart or ask how things work. Parents sign up and manage the subscription; kids do the building.",
+  },
+  {
+    q: "Is it only robotics?",
+    a: "No. TinkerBase covers STEM broadly: science experiments, electronics, robotics and engineering builds like hydraulics and gears. Parts carry across kinds of kits, so a motor or battery from one project gets reused in another.",
   },
   {
     q: "How does the pricing work?",

@@ -10,7 +10,7 @@ import { PartIcon } from "./PartIcon";
 const PRESETS: { label: string; owned: PartId[] }[] = [
   { label: "Nothing yet", owned: [] },
   { label: "A starter kit", owned: ["nano", "breadboard", "wires", "led", "resistor"] },
-  { label: "After a few months", owned: ["nano", "breadboard", "wires", "led", "resistor", "ldr", "ultrasonic", "driver", "motor", "battery"] },
+  { label: "After a few months", owned: ["nano", "breadboard", "wires", "led", "resistor", "battery", "motor", "ultrasonic", "driver", "solar", "gears"] },
 ];
 
 export function KitBuilder() {
@@ -87,7 +87,7 @@ export function KitBuilder() {
                       />
                       <span className="block font-display text-[0.95rem] font-bold leading-tight">{p.name}</span>
                       <span className="mt-1 block text-xs text-muted">
-                        {p.level} &middot; {p.blurb}
+                        {p.category} &middot; {p.blurb}
                       </span>
                     </label>
                   );

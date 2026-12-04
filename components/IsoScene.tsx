@@ -161,7 +161,7 @@ export function IsoScene({
   ariaLabel,
 }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState<number | null>(null);
 
   useEffect(() => {
     const el = wrap.current;
@@ -177,7 +177,7 @@ export function IsoScene({
     <div ref={wrap} role="img" aria-label={ariaLabel} className={`relative aspect-[760/520] w-full ${className}`}>
       <div
         className="iso-stage absolute left-1/2 top-1/2"
-        style={{ width: WORLD_W, height: WORLD_H, transform: `translate(-50%, -54%) scale(${scale * zoom}) translate(${offset[0]}px, ${offset[1]}px)` }}
+        style={{ width: WORLD_W, height: WORLD_H, opacity: scale === null ? 0 : 1, transform: `translate(-50%, -54%) scale(${(scale ?? 1) * zoom}) translate(${offset[0]}px, ${offset[1]}px)` }}
       >
         <div className="iso-world" style={{ width: WORLD_W, height: WORLD_H, transform: `rotateX(${tiltX}deg) rotateZ(${rotZ}deg)` }}>
           {showLab && (
