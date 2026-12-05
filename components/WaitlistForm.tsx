@@ -12,7 +12,7 @@ const AGES = [
 const INTERESTS = ["Science", "Electronics", "Robotics", "Engineering"];
 
 const field =
-  "mt-1.5 w-full rounded-xl border-[2.5px] border-ink bg-white px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/60 focus:bg-sun-tint focus:outline-none";
+  "mt-1.5 w-full rounded-xl border-[2.5px] border-ink bg-white px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/60 focus:bg-sun-tint focus:outline-none lg:py-[clamp(0.5rem,1.5vh,0.75rem)]";
 
 // Joins the waitlist. `mode="signup"` is the same thing with an account-style wording and a question about what the child likes:
 // no account or password exists yet, so we reserve a place and email a link when accounts open.
@@ -62,7 +62,7 @@ export function WaitlistForm({ mode = "waitlist" }: { mode?: "waitlist" | "signu
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4 lg:gap-[clamp(0.5rem,1.8vh,1rem)]">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-semibold">
           Your first name
@@ -90,11 +90,11 @@ export function WaitlistForm({ mode = "waitlist" }: { mode?: "waitlist" | "signu
       {signup && (
         <fieldset>
           <legend className="text-sm font-semibold">What does your child enjoy? <span className="font-normal text-muted">(pick any)</span></legend>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-2 flex flex-wrap gap-2 lg:gap-[clamp(0.3rem,1vh,0.5rem)]">
             {INTERESTS.map((i) => {
               const on = interests.includes(i);
               return (
-                <label key={i} className={`cursor-pointer rounded-full border-2 border-ink px-3.5 py-1.5 text-sm font-bold transition-colors ${on ? "bg-sun" : "bg-white hover:bg-sun-tint"}`}>
+                <label key={i} className={`cursor-pointer rounded-full border-2 border-ink px-3.5 py-1.5 text-sm font-bold transition-colors lg:px-[clamp(0.6rem,1.4vh,0.875rem)] lg:py-[clamp(0.15rem,0.8vh,0.375rem)] lg:text-[clamp(0.75rem,1.9vh,0.875rem)] ${on ? "bg-sun" : "bg-white hover:bg-sun-tint"}`}>
                   <input type="checkbox" checked={on} onChange={() => setInterests((p) => (on ? p.filter((x) => x !== i) : [...p, i]))} className="sr-only" />
                   {on && <span aria-hidden>&#10003; </span>}{i}
                 </label>
@@ -109,14 +109,14 @@ export function WaitlistForm({ mode = "waitlist" }: { mode?: "waitlist" | "signu
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
 
-      <label className="flex items-start gap-3 text-sm leading-snug text-muted">
+      <label className="flex items-start gap-3 text-sm leading-snug text-muted lg:text-[clamp(0.72rem,1.8vh,0.875rem)]">
         <input name="consent" type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#ff5a1f]" />
         <span>I&apos;m a parent or guardian and happy for TinkerBase to email me about launch. I can unsubscribe any time.</span>
       </label>
 
       {error && <p role="alert" className="rounded-xl border-2 border-ink bg-ship-tint px-4 py-2.5 text-sm font-semibold">{error}</p>}
 
-      <button type="submit" disabled={status === "sending"} className="btn btn-primary mt-1 w-full text-lg">
+      <button type="submit" disabled={status === "sending"} className="btn btn-primary mt-1 w-full text-lg lg:!py-[clamp(0.55rem,1.6vh,0.8rem)]">
         {status === "sending" ? "Sending…" : signup ? "Reserve my account" : "Join the waitlist"}
       </button>
     </form>

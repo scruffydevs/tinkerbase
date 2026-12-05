@@ -16,9 +16,9 @@ export default function Page() {
         intro="Parent accounts open at launch. Reserve yours now and we'll email you a link to set it up."
         perks={["Inventory-aware boxes: only new parts ship", "First access and launch pricing", "No card, no commitment"]}
       >
-        <div className="mb-5">
-          <h2 className="text-2xl font-extrabold">Create your account</h2>
-          <p className="text-sm text-muted">It takes a minute. You choose a password when accounts open.</p>
+        <div className="mb-5 lg:mb-[clamp(0.5rem,2vh,1.25rem)]">
+          <h2 className="text-2xl font-extrabold lg:text-[clamp(1.25rem,3.4vh,1.5rem)]">Create your account</h2>
+          <p className="text-sm text-muted [@media(max-height:760px)]:hidden">It takes a minute. You choose a password when accounts open.</p>
         </div>
         <WaitlistForm mode="signup" />
       </AuthShell>

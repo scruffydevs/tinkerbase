@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 const field =
-  "mt-1.5 w-full rounded-xl border-[2.5px] border-ink bg-paper px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/60 focus:bg-sun-tint focus:outline-none";
+  "mt-1.5 w-full rounded-xl border-[2.5px] border-ink bg-paper px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/60 focus:bg-sun-tint focus:outline-none lg:py-[clamp(0.5rem,1.5vh,0.75rem)]";
 
 // The log-in screen. Parent accounts don't exist yet, so nothing typed here is sent or stored anywhere:
 // pressing the button explains that accounts open at launch.
@@ -18,7 +18,7 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} className="flex flex-col gap-4 lg:gap-[clamp(0.5rem,1.8vh,1rem)]">
       <div>
         <h2 className="text-2xl font-extrabold">Welcome back</h2>
         <p className="text-sm text-muted">Log in to see your child&apos;s lab, boxes and mentor.</p>
@@ -42,7 +42,7 @@ export function LoginForm() {
         </label>
         <button type="button" onClick={() => setNote(true)} className="font-semibold text-ship underline underline-offset-2">Forgot password?</button>
       </div>
-      <button type="submit" className="btn btn-primary w-full text-lg">Log in</button>
+      <button type="submit" className="btn btn-primary w-full text-lg lg:!py-[clamp(0.55rem,1.6vh,0.8rem)]">Log in</button>
 
       {note && (
         <div role="status" className="fade-up rounded-xl border-2 border-ink bg-sun-tint p-4 text-sm leading-relaxed">
