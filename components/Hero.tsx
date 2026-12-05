@@ -43,7 +43,8 @@ export function Hero() {
         onPointerLeave={() => setTilt({ x: 56, z: -36 })}
         className="grid-paper relative overflow-hidden"
       >
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:pb-20 lg:pt-16">
+        {/* On wide screens the sizes follow the window height, so the headline, buttons and tags all fit without scrolling. */}
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 pb-10 pt-8 lg:grid-cols-[1.12fr_0.88fr] lg:pb-[clamp(1.5rem,4vh,3rem)] lg:pt-[clamp(1rem,4vh,3rem)]">
           <div>
             <div className="flex flex-wrap gap-2.5">
               <span className="sticker bg-sun">STEM kits for ages 10 to 14</span>
@@ -51,24 +52,25 @@ export function Hero() {
                 <span className="h-2 w-2 rounded-full bg-ship" /> Launching in India
               </span>
             </div>
-            <h1 className="mt-6 text-5xl font-extrabold leading-[0.98] sm:text-6xl lg:text-[4.6rem]">
+            <h1 className="mt-4 text-5xl font-extrabold leading-[1] sm:text-6xl lg:mt-[clamp(0.75rem,2.5vh,1.5rem)] lg:text-[clamp(2.4rem,6.4vh,4rem)]">
               Build, experiment, invent.
               <br />
               Pay only for <span className="marker [--marker:var(--color-ship)]">what&apos;s new.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-              An inventory-aware monthly STEM box, from science experiments and electronics to robotics and engineering. We track
-              what your child already owns, so each box only sends the parts they&apos;re missing. Their lab grows, nothing gets bought twice, and an AI mentor helps with every build.
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:mt-[clamp(0.75rem,2.2vh,1.25rem)] lg:text-[clamp(0.95rem,2.3vh,1.15rem)]">
+              An inventory-aware monthly STEM box for science, electronics, robotics and engineering. We track what your child
+              already owns, so each box only sends the parts they&apos;re missing. Nothing gets bought twice, and an AI mentor helps
+              with every build.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link href="/waitlist" className="btn btn-primary text-lg">
+            <div className="mt-5 flex flex-wrap items-center gap-3 lg:mt-[clamp(1rem,3vh,2rem)]">
+              <Link href="/waitlist" className="btn btn-primary !py-3 !text-base sm:!text-lg">
                 Join the waitlist
               </Link>
-              <a href="#how" className="btn btn-white text-lg">
+              <a href="#how" className="btn btn-white !py-3 !text-base sm:!text-lg">
                 See how it works &rarr;
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
+            <div className="mt-5 flex flex-wrap gap-2.5 text-sm font-semibold lg:mt-[clamp(0.75rem,2.5vh,1.5rem)]">
               <span className="rounded-full border-2 border-ink bg-volt-tint px-3 py-1">One flat plan</span>
               <span className="rounded-full border-2 border-ink bg-ship-tint px-3 py-1">Inventory-aware boxes</span>
               <span className="rounded-full border-2 border-ink bg-own-tint px-3 py-1">AI mentor included</span>
