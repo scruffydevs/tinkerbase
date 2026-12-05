@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { PARTS, type PartId } from "@/lib/parts";
 import { IsoScene, type SceneItem } from "./IsoScene";
@@ -56,20 +57,20 @@ export function Hero() {
               Pay only for <span className="marker [--marker:var(--color-ship)]">what&apos;s new.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-              A monthly STEM box, from science experiments and electronics to robotics and engineering, that only sends the
-              parts your child doesn&apos;t own yet. Their lab grows, nothing gets bought twice, and an AI mentor helps with every build.
+              An inventory-aware monthly STEM box, from science experiments and electronics to robotics and engineering. We track
+              what your child already owns, so each box only sends the parts they&apos;re missing. Their lab grows, nothing gets bought twice, and an AI mentor helps with every build.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#waitlist" className="btn btn-primary text-lg">
+              <Link href="/waitlist" className="btn btn-primary text-lg">
                 Join the waitlist
-              </a>
+              </Link>
               <a href="#how" className="btn btn-white text-lg">
                 See how it works &rarr;
               </a>
             </div>
             <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
               <span className="rounded-full border-2 border-ink bg-volt-tint px-3 py-1">One flat plan</span>
-              <span className="rounded-full border-2 border-ink bg-ship-tint px-3 py-1">Only new parts ship</span>
+              <span className="rounded-full border-2 border-ink bg-ship-tint px-3 py-1">Inventory-aware boxes</span>
               <span className="rounded-full border-2 border-ink bg-own-tint px-3 py-1">AI mentor included</span>
             </div>
           </div>

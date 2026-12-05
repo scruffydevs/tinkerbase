@@ -19,7 +19,7 @@ export function InstitutionsHero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
             TinkerBase brings real science, electronics, robotics and engineering projects to schools, colleges, tinkering labs,
-            NGOs and companies, with workshops, take-home kits and projects mapped to your syllabus.
+            NGOs and companies, with workshops, inventory-aware take-home kits and projects mapped to your syllabus.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a href="#contact" className="btn btn-primary text-lg">

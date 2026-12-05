@@ -41,13 +41,13 @@ export function Model() {
     <section id="model" className="border-b-[2.5px] border-ink">
       <div className="mx-auto max-w-6xl px-5 py-24">
         <Reveal className="max-w-3xl">
-          <span className="sticker bg-white text-ship">The model</span>
+          <span className="sticker bg-white text-ship">Inventory-aware pricing</span>
           <h2 className="mt-5 text-4xl font-extrabold leading-[1.05] sm:text-6xl">
             One flat plan. Parts only when <span className="marker">they&apos;re new.</span>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted sm:text-xl">
-            Most kits send a full set every time, even the parts your child already has. TinkerBase remembers the lab at home,
-            so every box is made just for your child.
+            Most kits send a full set every time, even the parts your child already has. TinkerBase is inventory-aware: it keeps track of
+            the lab at home, so every box is made just for your child.
           </p>
         </Reveal>
 

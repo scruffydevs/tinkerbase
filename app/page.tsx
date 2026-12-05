@@ -2,13 +2,12 @@ import { Categories } from "@/components/Categories";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { MemoryDemo } from "@/components/MemoryDemo";
 import { MentorPreview } from "@/components/MentorPreview";
 import { Model } from "@/components/Model";
 import { Nav } from "@/components/Nav";
 import { Pricing } from "@/components/Pricing";
 import { ScrollStory } from "@/components/ScrollStory";
-import { Waitlist } from "@/components/Waitlist";
+import { WaitlistCta } from "@/components/WaitlistCta";
 
 export default function Home() {
   return (
@@ -21,9 +20,8 @@ export default function Home() {
         <Model />
         <Pricing />
         <MentorPreview />
-        <MemoryDemo />
         <Faq />
-        <Waitlist />
+        <WaitlistCta />
       </main>
       <Footer />
     </>

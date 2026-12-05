@@ -4,7 +4,7 @@ Each child gets their own memory, so the mentor can fit its help to them: how th
 
 This is a TypeScript port of the memory engine built for Memora (`memora-app/src/memory/`), simplified to run **without a database**: state is plain data, held in the browser's localStorage for the website demo, and easy to move into a database table later.
 
-Code: `lib/memory/`. Demo: the "A mentor that remembers your child" section on the home page. Tests: `npm run test:memory`.
+Code: `lib/memory/`. It powers the team console at `/admin` (see `docs/ADMIN.md`). A public demo section was on the home page and has been removed. Tests: `npm run test:memory`.
 
 ## Ideas carried over from Memora
 
@@ -33,14 +33,14 @@ lib/memory/
   context.ts   adaptive ranking and the context handed to the mentor
   profile.ts   turns the parent's child file into memories
   agent.ts     buildPrompt (what a model would see) and demoReply (rule-based demo answers)
-  demo.ts      three made-up example children
+  demo.ts      three made-up example children (used for seeding)
   memory.test.ts  15 tests: node --test lib/memory/memory.test.ts
 ```
 
 ## What is real and what is a demo
 
 - **Real:** the engine and its rules, the tests, the privacy behaviour (Tier 0 and unconfirmed memories never reach `buildPrompt`).
-- **Demo only:** the website's "mentor" answers come from fixed rules, not an AI model. Example children are made up. State lives in the visitor's browser.
+- **Demo only:** the "mentor" answers (`demoReply`) come from fixed rules, not an AI model, and the example children are made up. The admin console runs on this synthetic data.
 
 ## Connecting a real model later
 

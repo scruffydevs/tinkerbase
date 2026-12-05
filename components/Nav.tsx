@@ -1,11 +1,12 @@
 import Link from "next/link";
 
-const HOME_LINKS = [
-  { href: "#how", label: "How it works" },
-  { href: "#kits", label: "Kits" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#mentor", label: "AI mentor" },
-  { href: "#faq", label: "FAQ" },
+// On the home page the section links scroll; on the other pages they go back to the home page first.
+const homeLinks = (prefix: string) => [
+  { href: `${prefix}#how`, label: "How it works" },
+  { href: `${prefix}#kits`, label: "Kits" },
+  { href: `${prefix}#pricing`, label: "Pricing" },
+  { href: `${prefix}#mentor`, label: "AI mentor" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 const INSTITUTION_LINKS = [
@@ -30,9 +31,11 @@ export function Wordmark({ light = false }: { light?: boolean }) {
   );
 }
 
-export function Nav({ page = "home" }: { page?: "home" | "institutions" }) {
-  const home = page === "home";
-  const links = home ? HOME_LINKS : INSTITUTION_LINKS;
+export type NavPage = "home" | "institutions" | "site";
+
+export function Nav({ page = "home" }: { page?: NavPage }) {
+  const institutions = page === "institutions";
+  const links = institutions ? INSTITUTION_LINKS : homeLinks(page === "home" ? "" : "/");
 
   return (
     <header className="sticky top-0 z-40 border-b-[2.5px] border-ink bg-paper/95 backdrop-blur">
@@ -42,38 +45,40 @@ export function Nav({ page = "home" }: { page?: "home" | "institutions" }) {
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-5 font-display text-[0.95rem] font-bold xl:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="whitespace-nowrap decoration-ship decoration-[3px] underline-offset-[6px] hover:underline">
+            <Link key={l.href} href={l.href} className="whitespace-nowrap decoration-ship decoration-[3px] underline-offset-[6px] hover:underline">
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2.5">
-          {home ? (
-            <Link href="/institutions" className="btn btn-sun whitespace-nowrap !px-4 !py-2.5 !text-base">
-              <span aria-hidden>&#127979;</span>
-              <span className="sm:hidden">Schools</span>
-              <span className="hidden sm:inline">For schools &amp; institutions</span>
-            </Link>
-          ) : (
-            <Link href="/" className="btn btn-white whitespace-nowrap !px-4 !py-2.5 !text-base">
-              <span aria-hidden>&larr;</span>
-              <span className="sm:hidden">Families</span>
-              <span className="hidden sm:inline">For families</span>
-            </Link>
-          )}
-          <a href={home ? "#waitlist" : "#contact"} className="btn btn-primary whitespace-nowrap !px-4 !py-2.5 !text-base">
-            {home ? (
-              <>
-                <span className="sm:hidden">Join</span>
-                <span className="hidden sm:inline">Join the waitlist</span>
-              </>
-            ) : (
-              <>
+          {institutions ? (
+            <>
+              <Link href="/" className="btn btn-white whitespace-nowrap !px-4 !py-2.5 !text-base">
+                <span aria-hidden>&larr;</span>
+                <span className="sm:hidden">Families</span>
+                <span className="hidden sm:inline">For families</span>
+              </Link>
+              <Link href="#contact" className="btn btn-primary whitespace-nowrap !px-4 !py-2.5 !text-base">
                 <span className="sm:hidden">Contact</span>
                 <span className="hidden sm:inline">Get in touch</span>
-              </>
-            )}
-          </a>
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="hidden whitespace-nowrap font-display text-[0.95rem] font-bold decoration-ship decoration-[3px] underline-offset-[6px] hover:underline lg:inline">
+                Log in
+              </Link>
+              <Link href="/institutions" className="btn btn-sun whitespace-nowrap !px-4 !py-2.5 !text-base">
+                <span aria-hidden>&#127979;</span>
+                <span className="sm:hidden">Schools</span>
+                <span className="hidden sm:inline">For schools &amp; institutions</span>
+              </Link>
+              <Link href="/waitlist" className="btn btn-primary whitespace-nowrap !px-4 !py-2.5 !text-base">
+                <span className="sm:hidden">Join</span>
+                <span className="hidden sm:inline">Join the waitlist</span>
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>

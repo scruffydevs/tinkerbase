@@ -6,6 +6,8 @@ import path from "node:path";
 // whose disk is wiped on each deploy.
 
 const AGES = ["8-9", "10-11", "12-14", "15+"];
+const INTERESTS = ["Science", "Electronics", "Robotics", "Engineering"];
+const SOURCES = ["waitlist", "signup"];
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 
 const hits = new Map<string, number[]>();
@@ -39,7 +41,9 @@ export async function POST(request: Request) {
   if (!EMAIL.test(email)) return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   if (body.consent !== true) return Response.json({ error: "Please tick the box so we can email you." }, { status: 400 });
 
-  const entry = { email, name, childAge, city, at: new Date().toISOString() };
+  const interests = Array.isArray(body.interests) ? body.interests.filter((i): i is string => typeof i === "string" && INTERESTS.includes(i)) : [];
+  const source = typeof body.source === "string" && SOURCES.includes(body.source) ? body.source : "waitlist";
+  const entry = { email, name, childAge, city, interests, source, at: new Date().toISOString() };
   let saved = false;
 
   try {

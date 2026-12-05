@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "./Reveal";
 
 // Placeholder prices only (₹3xx, ₹9xx...). Real numbers will replace these once pricing is final.
@@ -15,8 +16,8 @@ export function Pricing() {
             One plan. A box that gets <span className="marker">cheaper.</span>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted sm:text-xl">
-            Pay a flat monthly plan, plus only the parts your child doesn&apos;t have yet. As the lab fills up, the monthly total
-            goes down.
+            Inventory-aware pricing: a flat monthly plan, plus only the parts your child doesn&apos;t have yet. As the lab fills
+            up, the monthly total goes down.
           </p>
         </Reveal>
 
@@ -56,9 +57,9 @@ export function Pricing() {
 
 
         <div className="mt-8 flex flex-col items-center gap-3 text-center">
-          <a href="#waitlist" className="btn btn-primary text-lg">
+          <Link href="/waitlist" className="btn btn-primary text-lg">
             Join the waitlist for launch pricing
-          </a>
+          </Link>
           <p className="text-sm font-semibold text-muted">
             Placeholder prices. Final prices will be shared with the waitlist before anything is charged.
           </p>

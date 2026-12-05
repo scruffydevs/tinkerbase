@@ -7,7 +7,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Wordmark light />
-          <p className="mt-2 text-sm text-white/70">Monthly STEM kits. Pay only for what&apos;s new.</p>
+          <p className="mt-2 text-sm text-white/70">Inventory-aware STEM kits. Pay only for what&apos;s new.</p>
           <nav aria-label="Footer" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
             <Link href="/" className="hover:text-sun">
               For families
@@ -17,6 +17,18 @@ export function Footer() {
             </Link>
             <Link href="/institutions#contact" className="hover:text-sun">
               Contact us
+            </Link>
+            <Link href="/faq" className="hover:text-sun">
+              FAQ
+            </Link>
+            <Link href="/waitlist" className="hover:text-sun">
+              Waitlist
+            </Link>
+            <Link href="/signup" className="hover:text-sun">
+              Sign up
+            </Link>
+            <Link href="/login" className="hover:text-sun">
+              Log in
             </Link>
           </nav>
         </div>

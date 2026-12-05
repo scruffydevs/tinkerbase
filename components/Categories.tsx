@@ -47,8 +47,8 @@ export function Categories() {
             Every kind of <span className="marker">STEM</span>, one growing lab
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted sm:text-xl">
-            Each month mixes science, electronics, robotics and engineering. Parts carry across every kind of kit: the motor
-            from the solar fan spins the robot&apos;s wheels later.
+            Each month mixes science, electronics, robotics and engineering. Because the lab is inventory-aware, parts carry across
+            every kind of kit: the motor from the solar fan spins the robot&apos;s wheels later.
           </p>
         </Reveal>
 

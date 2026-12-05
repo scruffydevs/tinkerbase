@@ -125,7 +125,7 @@ export function ScrollStory() {
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-5 pt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10 lg:pt-6">
           <div className="order-2 lg:order-1">
-            <span className="sticker bg-white text-ship">How the box is built</span>
+            <span className="sticker bg-white text-ship">Inventory-aware, month by month</span>
             <div className="relative mt-4 min-h-[240px] sm:min-h-[225px] lg:min-h-[250px]">
               {STEPS.map((s, i) => (
                 <div
