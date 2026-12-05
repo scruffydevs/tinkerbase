@@ -44,7 +44,7 @@ export function Hero() {
         className="grid-paper relative overflow-hidden"
       >
         {/* The original, bolder layout. On wide screens every size follows the window height, so the whole first section fits. */}
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:pb-[clamp(1.5rem,4vh,5rem)] lg:pt-[clamp(1rem,3.5vh,4rem)]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:pb-[clamp(0.75rem,2.5vh,5rem)] lg:pt-[clamp(0.75rem,2vh,4rem)]">
           <div>
             <div className="flex flex-wrap gap-2.5">
               <span className="sticker bg-sun">STEM kits for ages 10 to 14</span>
@@ -52,24 +52,30 @@ export function Hero() {
                 <span className="h-2 w-2 rounded-full bg-ship" /> Launching in India
               </span>
             </div>
-            <h1 className="mt-6 text-5xl font-extrabold leading-[0.98] sm:text-6xl lg:mt-[clamp(0.75rem,2.6vh,1.5rem)] lg:text-[clamp(2.4rem,6.6vh,4.6rem)]">
-              Build, experiment, invent.
+            <h1 className="mt-6 text-5xl font-extrabold leading-[0.98] sm:text-6xl lg:mt-[clamp(0.5rem,1.8vh,1.5rem)] lg:text-[clamp(2.4rem,7.8vh,4.6rem)]">
+              Build,
               <br />
-              Pay only for <span className="marker [--marker:var(--color-ship)]">what&apos;s new.</span>
+              experiment,
+              <br />
+              invent.
+              <br />
+              Pay only for
+              <br />
+              <span className="marker [--marker:var(--color-ship)]">what&apos;s new.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl lg:mt-[clamp(0.75rem,2.6vh,1.5rem)] lg:text-[clamp(1rem,2.4vh,1.25rem)]">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl lg:mt-[clamp(0.5rem,1.8vh,1.5rem)] lg:text-[clamp(0.9rem,2.3vh,1.25rem)] lg:leading-[1.55]">
               An inventory-aware monthly STEM box, from science experiments and electronics to robotics and engineering. We track
               what your child already owns, so each box only sends the parts they&apos;re missing. Their lab grows, nothing gets bought twice, and an AI mentor helps with every build.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4 lg:mt-[clamp(1rem,3.4vh,2rem)]">
-              <Link href="/waitlist" className="btn btn-primary text-lg">
+            <div className="mt-8 flex flex-wrap items-center gap-4 lg:mt-[clamp(0.75rem,2.5vh,2rem)]">
+              <Link href="/waitlist" className="btn btn-primary text-lg lg:!py-[clamp(0.55rem,1.6vh,0.8rem)] lg:!text-[clamp(0.95rem,2.4vh,1.125rem)]">
                 Join the waitlist
               </Link>
-              <a href="#how" className="btn btn-white text-lg">
+              <a href="#how" className="btn btn-white text-lg lg:!py-[clamp(0.55rem,1.6vh,0.8rem)] lg:!text-[clamp(0.95rem,2.4vh,1.125rem)]">
                 See how it works &rarr;
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold lg:mt-[clamp(0.75rem,3.4vh,2rem)]">
+            <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold lg:mt-[clamp(0.5rem,2.2vh,2rem)]">
               <span className="rounded-full border-2 border-ink bg-volt-tint px-3 py-1">One flat plan</span>
               <span className="rounded-full border-2 border-ink bg-ship-tint px-3 py-1">Inventory-aware boxes</span>
               <span className="rounded-full border-2 border-ink bg-own-tint px-3 py-1">AI mentor included</span>
