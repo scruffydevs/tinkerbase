@@ -65,6 +65,12 @@ export function ContactForm() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 font-semibold">
+            Prefer email?{" "}
+            <a href="mailto:team@tinkerbase.in" className="underline decoration-sun decoration-2 underline-offset-4 hover:text-sun">
+              team@tinkerbase.in
+            </a>
+          </p>
         </div>
 
         <div className="card bg-paper p-6 text-ink sm:p-8">

@@ -18,6 +18,9 @@ export function Footer() {
             <Link href="/institutions#contact" className="hover:text-sun">
               Contact us
             </Link>
+            <a href="mailto:team@tinkerbase.in" className="hover:text-sun">
+              team@tinkerbase.in
+            </a>
             <Link href="/faq" className="hover:text-sun">
               FAQ
             </Link>
