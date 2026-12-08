@@ -2,7 +2,7 @@ import { Reveal } from "./Reveal";
 
 // Paste the video ID from a YouTube link here (the part after "v=" in youtube.com/watch?v=XXXXXXXXXXX, or after
 // youtu.be/). While it is empty, the page shows a placeholder where the video will go.
-const YOUTUBE_ID = "";
+const YOUTUBE_ID = "zwOw78lfSU0";
 
 function Video() {
   return (
